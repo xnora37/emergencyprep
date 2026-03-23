@@ -6,311 +6,513 @@
 <title>جهّز نفسك — الكويت</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg:      #0a0a0f;
-    --bg2:     #111118;
-    --bg3:     #18181f;
-    --border:  #252535;
-    --border2: #353550;
-    --amber:   #f0a820;
-    --amber-d: #7a5010;
-    --red:     #e03535;
-    --red-d:   #6a1515;
-    --green:   #28c878;
-    --green-d: #10603a;
-    --blue:    #4a8fe8;
-    --blue-d:  #1e3a6a;
-    --text:    #dde2f0;
-    --text-d:  #8890b0;
-    --text-b:  #f4f6ff;
-    --mono:    'IBM Plex Mono', monospace;
-    --ar:      'Cairo', sans-serif;
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--bg); color: var(--text);
-    font-family: var(--ar); font-size: 16px;
-    line-height: 1.75; min-height: 100vh; direction: rtl;
-  }
+:root {
+  --bg:       #111116;
+  --bg2:      #18181f;
+  --bg3:      #1f1f28;
+  --border:   #2a2a38;
+  --border2:  #3a3a55;
+  --amber:    #f0a820;
+  --amber-d:  #7a5010;
+  --red:      #e03535;
+  --red-d:    #6a1515;
+  --green:    #26c070;
+  --green-d:  #0e5030;
+  --blue:     #4a90e8;
+  --blue-d:   #1e3a6a;
+  --text:     #d8ddf0;
+  --text-d:   #7880a8;
+  --text-b:   #f0f2ff;
+  --mono:     'IBM Plex Mono', monospace;
+  --ar:       'Cairo', sans-serif;
+  --radius:   6px;
+}
 
-  /* ── THREAT BAR ── */
-  .threat-bar {
-    background: var(--red); padding: 10px 20px;
-    display: flex; align-items: center; gap: 10px;
-    font-size: 13px; font-weight: 700; color: #fff;
-    position: sticky; top: 0; z-index: 200;
-    border-bottom: 2px solid #ff6666;
-  }
-  .pulse {
-    width: 9px; height: 9px; border-radius: 50%;
-    background: #fff; flex-shrink: 0; animation: blink 1s infinite;
-  }
-  @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.3;transform:scale(.8)} }
-  .en-ref {
-    font-family: var(--mono); font-size: 9px;
-    opacity: .65; letter-spacing: .1em; margin-right: auto;
-  }
-  @media(max-width:560px){ .en-ref { display:none; } }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  /* ── HEADER ── */
-  header {
-    padding: 24px 24px 20px;
-    background: linear-gradient(180deg,#0e0e1e 0%, var(--bg) 100%);
-    border-bottom: 1px solid var(--border);
-  }
-  .eyebrow {
-    font-family: var(--mono); font-size: 10px;
-    color: var(--red); letter-spacing: .2em;
-    text-transform: uppercase; margin-bottom: 8px;
-  }
-  header h1 { font-size: 38px; font-weight: 900; color: var(--text-b); line-height: 1.05; margin-bottom: 5px; }
-  header h1 em { color: var(--amber); font-style: normal; }
-  .header-sub { font-size: 14px; color: var(--text-d); margin-bottom: 16px; }
-  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
-  .chip {
-    background: var(--red-d); border: 1px solid var(--red);
-    color: #ffaaaa; font-size: 11px; font-weight: 700; padding: 4px 12px;
-  }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--ar);
+  font-size: 16px;
+  line-height: 1.7;
+  direction: rtl;
+}
 
-  /* ── STATS ── */
-  .stats { display: grid; grid-template-columns: repeat(3,1fr); border-bottom: 1px solid var(--border); }
-  .stat { padding: 18px 20px; border-left: 1px solid var(--border); }
-  .stat:last-child { border-left: none; }
-  .stat-num { font-size: 48px; font-weight: 900; line-height: 1; color: var(--amber); }
-  .stat-num.r { color: var(--red); }
-  .stat-unit { font-family: var(--mono); font-size: 10px; color: var(--text-d); letter-spacing: .12em; margin-top: 2px; }
-  .stat-unit.r { color: var(--red); opacity: .8; }
-  .stat-label { font-size: 13px; color: var(--text-d); margin-top: 4px; }
-  .stat-label.r { color: var(--red); }
-  @media(max-width:560px){
-    .stats { grid-template-columns: 1fr; }
-    .stat { border-left: none; border-bottom: 1px solid var(--border); }
-  }
+/* ── TOP BAR ── */
+.threat-bar {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 9px 20px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; font-weight: 600; color: var(--text-d);
+  position: sticky; top: 0; z-index: 200;
+}
+.pulse {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--green); flex-shrink: 0;
+  animation: blink 2s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.4} }
+.en-ref { font-family:var(--mono); font-size:9px; opacity:.4; letter-spacing:.1em; margin-right:auto; }
+@media(max-width:560px){ .en-ref { display:none; } }
 
-  /* ── PROGRESS ── */
-  .progress-wrap {
-    padding: 12px 24px; background: var(--bg2);
-    border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; gap: 14px;
-  }
-  .progress-label { font-size: 13px; color: var(--text-d); white-space: nowrap; }
-  .pbar { flex: 1; height: 4px; background: var(--border); border-radius: 2px; }
-  .pfill { height: 100%; background: var(--green); border-radius: 2px; transition: width .3s; }
-  .pcount { font-family: var(--mono); font-size: 12px; color: var(--green); white-space: nowrap; }
+/* ── KEY FACTS BAR ── */
+.key-facts {
+  display: flex; align-items: center;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 0;
+  overflow-x: auto; scrollbar-width: none;
+}
+.key-facts::-webkit-scrollbar { display:none; }
+.kf-item {
+  display: flex; flex-direction: column;
+  padding: 14px 20px; flex: 1; min-width: 0;
+  text-align: center;
+}
+.kf-divider {
+  width: 1px; height: 40px;
+  background: var(--border); flex-shrink: 0;
+}
+.kf-num {
+  font-size: 18px; font-weight: 900;
+  color: var(--amber); line-height: 1.2;
+  margin-bottom: 3px; white-space: nowrap;
+}
+.kf-num.kf-red { color: var(--red); }
+.kf-why {
+  font-family: var(--mono); font-size: 9px;
+  color: var(--text-d); letter-spacing: .12em;
+  text-transform: uppercase; margin-bottom: 3px;
+}
+.kf-label {
+  font-size: 11px; color: var(--text-d);
+  line-height: 1.3; white-space: nowrap;
+}
 
-  /* ── NAV ── */
-  .nav {
-    display: flex; overflow-x: auto; background: var(--bg2);
-    border-bottom: 2px solid var(--border); scrollbar-width: none;
-  }
-  .nav::-webkit-scrollbar { display: none; }
-  .nav-btn {
-    padding: 14px 16px; white-space: nowrap;
-    font-family: var(--ar); font-size: 14px; font-weight: 700;
-    color: var(--text-d); background: none; border: none;
-    border-bottom: 3px solid transparent; cursor: pointer;
-    transition: all .15s; direction: rtl;
-  }
-  .nav-btn:hover { color: var(--text); }
-  .nav-btn.active { color: var(--amber); border-bottom-color: var(--amber); }
+/* ── HEADER ── */
+header {
+  padding: 16px 20px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.eyebrow {
+  font-family: var(--mono); font-size: 10px;
+  color: var(--text-d); letter-spacing: .18em;
+  text-transform: uppercase; margin-bottom: 10px;
+}
+header h1 {
+  font-size: 32px; font-weight: 900;
+  color: var(--text-b); line-height: 1.1; margin-bottom: 0;
+}
+header h1 em { color: var(--amber); font-style: normal; }
+.header-sub { font-size: 14px; color: var(--text-d); margin-bottom: 16px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  background: var(--bg3); border: 1px solid var(--border2);
+  color: var(--text-d); font-size: 11px; font-weight: 600;
+  padding: 4px 12px; border-radius: 3px;
+  white-space: nowrap;
+}
 
-  /* ── SECTIONS ── */
-  .section { display: none; padding: 24px; animation: fadeIn .2s ease; }
-  .section.active { display: block; }
-  @keyframes fadeIn { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
+/* ── STATS ── */
+.stats {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg2);
+}
+.stat { padding: 14px 18px; border-left: 1px solid var(--border); }
+.stat:last-child { border-left: none; }
+.stat-num { font-size: 36px; font-weight: 900; line-height: 1; color: var(--amber); margin-bottom: 3px; }
+.stat-num.r { color: var(--red); }
+.stat-unit { font-family: var(--ar); font-size: 11px; color: var(--text-d); margin-bottom: 3px; }
+.stat-unit.r { color: var(--red); opacity: .8; }
+.stat-label { font-size: 12px; color: var(--text-d); line-height: 1.5; }
+.stat-label.r { color: var(--red); }
+@media(max-width:560px){
+  .stats { grid-template-columns: repeat(3,1fr); }
+  .stat { padding: 12px 10px; }
+  .stat-num { font-size: 28px; }
+  .stat-label { font-size: 10px; }
+  .stat-unit { font-size: 10px; }
+}
 
-  /* ── SECTION HEADER ── */
-  .sec-head {
-    display: flex; align-items: flex-start; gap: 14px;
-    margin-bottom: 20px; padding-bottom: 16px;
-    border-bottom: 1px solid var(--border);
-  }
-  .sec-num { font-family: var(--mono); font-size: 28px; color: var(--border2); line-height: 1; flex-shrink: 0; margin-top: 4px; }
-  .sec-title { font-size: 26px; font-weight: 900; color: var(--text-b); line-height: 1.1; }
-  .sec-title em { color: var(--amber); font-style: normal; }
-  .sec-desc { font-size: 14px; color: var(--text-d); margin-top: 4px; }
+/* ── PROGRESS ── */
+.progress-wrap {
+  padding: 8px 20px; background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 12px;
+}
+.progress-label { font-size: 12px; color: var(--text-d); white-space: nowrap; }
+.pbar { flex:1; height: 3px; background: var(--border); border-radius: 2px; }
+.pfill { height:100%; background:var(--green); border-radius:2px; transition:width .3s; }
+.pcount { font-family:var(--mono); font-size:11px; color:var(--green); white-space:nowrap; }
 
-  /* ── EN TAG ── */
-  .en {
-    display: inline-block; font-family: var(--mono); font-size: 9px;
-    color: var(--text-d); background: var(--bg3); border: 1px solid var(--border2);
-    padding: 1px 6px; margin-right: 6px; vertical-align: middle;
-    cursor: default; position: relative;
-  }
-  .en:hover::after {
-    content: attr(data-en);
-    position: absolute; top: 120%; right: 0;
-    background: #1a1a30; border: 1px solid var(--border2);
-    color: #bbb; font-size: 10px; padding: 5px 9px;
-    white-space: nowrap; z-index: 100; pointer-events: none;
-  }
+/* ── NAV ── */
+.nav {
+  display: flex; overflow-x: auto;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display:none; }
+.nav-btn {
+  padding: 14px 18px; white-space: nowrap;
+  font-family: var(--ar); font-size: 13px; font-weight: 700;
+  color: var(--text-d); background: none; border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer; transition: color .15s, border-color .15s;
+  direction: rtl;
+}
+.nav-btn:hover { color: var(--text); }
+.nav-btn.active { color: var(--amber); border-bottom-color: var(--amber); }
 
-  /* ── CHECKLIST ── */
-  .checklist { display: flex; flex-direction: column; gap: 10px; }
-  .ci {
-    display: flex; align-items: flex-start; gap: 14px;
-    background: var(--bg2); border: 1px solid var(--border);
-    border-right: 4px solid var(--border);
-    padding: 16px; cursor: pointer;
-    transition: background .12s; user-select: none;
-  }
-  .ci:hover { background: var(--bg3); }
-  .ci.done { opacity: .38; }
-  .ci.done .cbox { background: var(--green); border-color: var(--green); }
-  .ci.done .cbox::after { content:'✓'; color:#fff; font-size:12px; font-weight:900; }
-  .ci.lv-c    { border-right-color: var(--red); }
-  .ci.lv-i    { border-right-color: var(--amber); }
-  .ci.lv-p    { border-right-color: var(--green); }
-  .ci.lv-info { border-right-color: var(--blue); }
-  .cbox {
-    width: 22px; height: 22px; flex-shrink: 0;
-    border: 2px solid var(--border2); margin-top: 3px;
-    display: flex; align-items: center; justify-content: center;
-    transition: all .12s;
-  }
-  .cc { flex: 1; min-width: 0; }
+/* ── SECTIONS ── */
+.section {
+  display: none;
+  padding: 28px 24px;
+  max-width: 780px;
+  margin: 0 auto;
+  animation: fadeIn .2s ease;
+}
+.section.active { display: block; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:translateY(0)} }
 
-  /* ── BADGE — bigger, Arabic label, icon ── */
-  .badge {
-    display: inline-flex; align-items: center; gap: 5px;
-    font-family: var(--ar); font-size: 12px; font-weight: 700;
-    padding: 3px 10px; margin-bottom: 8px; border: 1px solid;
-  }
-  .badge .ico { font-size: 13px; line-height: 1; }
-  .bc   { background:rgba(224,53,53,.18);  color:#ff8888; border-color:var(--red-d); }
-  .bi   { background:rgba(240,168,32,.15); color:#ffc040; border-color:var(--amber-d); }
-  .bp   { background:rgba(40,200,120,.15); color:#60e0a0; border-color:var(--green-d); }
-  .binfo{ background:rgba(74,143,232,.15); color:#88bbff; border-color:var(--blue-d); }
+/* ── SECTION HEADER ── */
+.sec-head {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--border);
+}
+.sec-num {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--text-d); letter-spacing:.2em;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.sec-title {
+  font-size: 26px; font-weight: 900;
+  color: var(--text-b); line-height: 1.2;
+  margin-bottom: 5px;
+}
+.sec-title em { color: var(--amber); font-style: normal; }
+.sec-desc { font-size: 14px; color: var(--text-d); }
 
-  /* ── ITEM TEXT ── */
-  .ci-title { font-size: 17px; font-weight: 700; color: var(--text-b); line-height: 1.3; margin-bottom: 6px; }
-  .ci-desc  { font-size: 14px; color: var(--text-d); line-height: 1.65; }
-  .ci-desc strong { color: var(--text); font-weight: 600; }
-  .ci-en {
-    font-family: var(--mono); font-size: 11px; color: var(--border2);
-    margin-top: 7px; letter-spacing:.04em;
-    border-top: 1px solid var(--border); padding-top: 6px;
-  }
+/* ── EN TAG ── */
+.en {
+  display: inline-block; font-family: var(--mono); font-size: 9px;
+  color: var(--text-d); background: var(--bg3); border: 1px solid var(--border2);
+  padding: 1px 6px; margin-right: 8px; vertical-align: middle;
+  cursor: default; position: relative; border-radius: 2px;
+}
+.en:hover::after {
+  content: attr(data-en);
+  position: absolute; top: 120%; right: 0;
+  background: var(--bg3); border: 1px solid var(--border2);
+  color: var(--text-d); font-size: 10px; padding: 5px 9px;
+  white-space: nowrap; z-index: 100; pointer-events: none;
+}
 
-  /* ── INTRO STRIP ── */
-  .intro {
-    font-size: 14px; color: var(--text); line-height: 1.7;
-    margin-bottom: 18px; padding: 13px 16px;
-    background: var(--bg2); border-right: 4px solid var(--amber-d);
-  }
+/* ── INTRO STRIP ── */
+.intro {
+  font-size: 14px; color: var(--text); line-height: 1.7;
+  margin-bottom: 20px; padding: 14px 16px;
+  background: var(--bg2); border-right: 3px solid var(--amber);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
 
-  /* ── ALERT ── */
-  .alert {
-    border: 1px solid; padding: 16px 18px; margin-bottom: 20px;
-    display: flex; gap: 13px; align-items: flex-start;
-  }
-  .alert.r { border-color: var(--red);   background: rgba(224,53,53,.08); }
-  .alert.a { border-color: var(--amber); background: rgba(240,168,32,.07); }
-  .alert-icon  { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
-  .alert-title { font-size: 16px; font-weight: 700; color: var(--text-b); margin-bottom: 5px; }
-  .alert-text  { font-size: 14px; color: var(--text); line-height: 1.65; }
+/* ── CHECKLIST ── */
+.checklist { display: flex; flex-direction: column; gap: 8px; }
 
-  /* ── MATH BOX ── */
-  .mathbox { background: var(--bg3); border: 1px solid var(--border2); padding: 16px 18px; margin: 18px 0; }
-  .mathbox-title { font-family: var(--mono); font-size: 10px; color: var(--amber); letter-spacing:.14em; text-transform:uppercase; margin-bottom: 12px; }
-  .mrow { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 14px; color: var(--text); }
-  .mrow:last-child { border-bottom: none; }
-  .mval { color: var(--amber); font-weight: 700; font-family: var(--mono); }
+.ci {
+  display: flex; align-items: flex-start; gap: 14px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-right: 3px solid var(--border);
+  padding: 16px; cursor: pointer;
+  border-radius: var(--radius);
+  transition: background .12s, border-color .12s;
+  user-select: none;
+}
+.ci:hover { background: var(--bg3); border-color: var(--border2); }
+.ci.done { opacity: .35; }
+.ci.done .cbox { background: var(--green); border-color: var(--green); }
+.ci.done .cbox::after { content:'✓'; color:#fff; font-size:12px; font-weight:900; }
 
-  /* ── NEVER BOX ── */
-  .never-box { background: rgba(224,53,53,.06); border: 1px solid var(--red-d); padding: 16px 18px; margin-top: 16px; }
-  .never-title { font-size: 15px; font-weight: 700; color: var(--red); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-  .ni { font-size: 14px; color: var(--text-d); padding: 6px 0; border-bottom: 1px solid rgba(224,53,53,.1); padding-right: 20px; position: relative; line-height: 1.5; }
-  .ni::before { content:'✕'; position:absolute; right:0; top:8px; color:var(--red); font-size:11px; font-weight:700; }
-  .ni:last-child { border-bottom: none; }
+.ci.lv-c    { border-right-color: var(--red); }
+.ci.lv-i    { border-right-color: var(--amber); }
+.ci.lv-p    { border-right-color: var(--green); }
+.ci.lv-info { border-right-color: var(--blue); }
 
-  /* ── HEAT ── */
-  .heat { background: linear-gradient(135deg,rgba(232,80,20,.14),rgba(232,160,32,.08)); border: 1px solid #7a4010; padding: 16px 18px; margin: 16px 0; }
-  .heat-title { font-size: 16px; font-weight: 700; color: #ffaa50; margin-bottom: 6px; }
-  .heat-text  { font-size: 14px; color: #c09060; line-height: 1.65; }
+.cbox {
+  width: 22px; height: 22px; flex-shrink: 0;
+  border: 2px solid var(--border2); border-radius: 4px;
+  margin-top: 2px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .12s;
+}
+.cc { flex:1; min-width:0; }
 
-  /* ── TWO COL ── */
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  @media(max-width:640px){ .two { grid-template-columns:1fr; } }
+/* ── BADGE ── */
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--ar); font-size: 11px; font-weight: 700;
+  padding: 3px 10px; margin-bottom: 8px; border: 1px solid;
+  border-radius: 3px;
+}
+.badge .ico { font-size: 12px; }
+.bc   { background:rgba(224,53,53,.15); color:#ff8080; border-color:rgba(224,53,53,.3); }
+.bi   { background:rgba(240,168,32,.12); color:#ffc040; border-color:rgba(240,168,32,.3); }
+.bp   { background:rgba(38,192,112,.12); color:#50e090; border-color:rgba(38,192,112,.3); }
+.binfo{ background:rgba(74,144,232,.12); color:#80b8ff; border-color:rgba(74,144,232,.3); }
 
-  /* ── CARD ── */
-  .card { background: var(--bg2); border: 1px solid var(--border); padding: 18px; }
-  .card-en { font-family: var(--mono); font-size: 10px; color: var(--text-d); letter-spacing:.1em; margin-bottom: 8px; }
-  .card-title { font-size: 18px; font-weight: 700; color: var(--text-b); margin-bottom: 8px; }
-  .card-text { font-size: 14px; color: var(--text-d); line-height: 1.7; }
-  .card-tag { font-family: var(--mono); font-size: 11px; margin-top: 10px; }
-  .card-tag.r { color: var(--red); }
+/* ── ITEM TEXT ── */
+.ci-title {
+  font-size: 16px; font-weight: 700;
+  color: var(--text-b); line-height: 1.35; margin-bottom: 5px;
+}
+.ci-desc {
+  font-size: 14px; color: var(--text-d); line-height: 1.65;
+}
+.ci-desc strong { color: var(--text); font-weight: 600; }
+.ci-en {
+  font-family: var(--mono); font-size: 10px; color: var(--border2);
+  margin-top: 8px; letter-spacing:.04em;
+  border-top: 1px solid var(--border); padding-top: 6px;
+}
 
-  /* ── SURVIVAL TABLE ── */
-  .s-row { display:flex; justify-content:space-between; align-items:center; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
-  .s-row:last-child { border-bottom:none; }
-  .s-time { font-family:var(--mono); font-size:15px; font-weight:700; color:var(--amber); }
-  .s-time.r { color:var(--red); }
+/* ── ALERT ── */
+.alert {
+  border: 1px solid; padding: 16px 18px; margin-bottom: 20px;
+  display: flex; gap: 14px; align-items: flex-start;
+  border-radius: var(--radius);
+}
+.alert.r { border-color: rgba(224,53,53,.4); background: rgba(224,53,53,.07); }
+.alert.a { border-color: rgba(240,168,32,.4); background: rgba(240,168,32,.06); }
+.alert-icon { font-size: 20px; flex-shrink:0; margin-top:1px; }
+.alert-title { font-size:15px; font-weight:700; color:var(--text-b); margin-bottom:5px; }
+.alert-text { font-size:14px; color:var(--text); line-height:1.65; }
 
-  /* ── CONTACTS ── */
-  .contacts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
-  @media(max-width:480px){ .contacts { grid-template-columns:1fr; } }
-  .contact-card { background: var(--bg3); border: 1px solid var(--border); padding: 16px; }
-  .contact-lbl  { font-family: var(--mono); font-size: 10px; color: var(--text-d); letter-spacing:.12em; text-transform:uppercase; margin-bottom:4px; }
-  .contact-num  { font-size: 42px; font-weight: 900; color: var(--red); line-height: 1; }
-  .contact-name { font-size: 15px; color: var(--text); margin-top: 3px; font-weight: 600; }
+/* ── MATH BOX ── */
+.mathbox {
+  background: var(--bg2); border: 1px solid var(--border);
+  padding: 16px 18px; margin: 20px 0; border-radius: var(--radius);
+}
+.mathbox-title {
+  font-family:var(--mono); font-size:10px; color:var(--amber);
+  letter-spacing:.14em; text-transform:uppercase; margin-bottom:12px;
+}
+.mrow {
+  display:flex; justify-content:space-between;
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+  font-size:14px; color:var(--text);
+}
+.mrow:last-child { border-bottom:none; }
+.mval { color:var(--amber); font-weight:700; font-family:var(--mono); }
 
-  /* ── FAMILY PLAN ── */
-  .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  @media(max-width:480px){ .fgrid { grid-template-columns:1fr; } }
-  .ffield { background: var(--bg3); border: 1px solid var(--border2); padding: 14px 16px; }
-  .ffield label { display:block; font-family:var(--mono); font-size:9px; color:var(--text-d); letter-spacing:.12em; text-transform:uppercase; margin-bottom:8px; }
-  .ffield input { width:100%; background:transparent; border:none; border-bottom:1px solid var(--border2); color:var(--amber); font-family:var(--ar); font-size:15px; padding:5px 0; outline:none; direction:rtl; }
-  .ffield input::placeholder { color: var(--border2); }
+/* ── NEVER BOX ── */
+.never-box {
+  background: rgba(224,53,53,.05);
+  border: 1px solid rgba(224,53,53,.25);
+  padding: 16px 18px; margin-top: 20px;
+  border-radius: var(--radius);
+}
+.never-title {
+  font-size:15px; font-weight:700; color:var(--red);
+  margin-bottom:12px; display:flex; align-items:center; gap:8px;
+}
+.ni {
+  font-size:14px; color:var(--text-d); padding:7px 0;
+  border-bottom:1px solid rgba(224,53,53,.1);
+  padding-right:20px; position:relative; line-height:1.5;
+}
+.ni::before {
+  content:'✕'; position:absolute; right:0; top:9px;
+  color:var(--red); font-size:11px; font-weight:700;
+}
+.ni:last-child { border-bottom:none; }
 
-  /* ── PRIORITY ORDER ── */
-  .porder { background: var(--bg3); border: 1px solid var(--border2); padding: 18px; margin-top: 18px; }
-  .porder-title { font-size: 16px; font-weight: 700; color: var(--green); margin-bottom: 12px; }
-  .pitem { font-size: 15px; color: var(--text); padding: 7px 0; border-bottom: 1px solid var(--border); line-height: 1.5; }
-  .pitem:last-child { border-bottom:none; color: var(--text-d); font-size:14px; }
-  .pnum { color: var(--amber); font-weight: 700; margin-left: 8px; }
+/* ── HEAT ── */
+.heat {
+  background: rgba(200,80,20,.08);
+  border: 1px solid rgba(200,80,20,.3);
+  padding: 16px 18px; margin: 0 0 20px;
+  border-radius: var(--radius);
+}
+.heat-title { font-size:15px; font-weight:700; color:#ffaa50; margin-bottom:6px; }
+.heat-text { font-size:14px; color:#b07840; line-height:1.65; }
 
-  ::-webkit-scrollbar { width:5px; height:5px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: var(--border2); }
-  @media(max-width:600px){ header { padding:16px; } header h1 { font-size:28px; } .section { padding:16px; } }
-  @media print { .threat-bar,.nav,.progress-wrap{display:none;} .section{display:block!important;page-break-inside:avoid;} body{background:#fff;color:#111;} }
+/* ── TWO COL ── */
+.two { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+@media(max-width:580px){ .two { grid-template-columns:1fr; } }
+
+/* ── CARD ── */
+.card {
+  background: var(--bg2); border: 1px solid var(--border);
+  padding: 18px; border-radius: var(--radius);
+}
+.card-en { font-family:var(--mono); font-size:9px; color:var(--text-d); letter-spacing:.12em; text-transform:uppercase; margin-bottom:8px; }
+.card-title { font-size:17px; font-weight:700; color:var(--text-b); margin-bottom:8px; }
+.card-text { font-size:14px; color:var(--text-d); line-height:1.7; }
+.card-tag { font-family:var(--mono); font-size:10px; margin-top:10px; }
+.card-tag.r { color:var(--red); }
+
+/* ── SURVIVAL TABLE ── */
+.s-row {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:9px 0; border-bottom:1px solid var(--border); font-size:14px;
+}
+.s-row:last-child { border-bottom:none; }
+.s-time { font-family:var(--mono); font-size:14px; font-weight:700; color:var(--amber); }
+.s-time.r { color:var(--red); }
+
+/* ── CONTACTS ── */
+.contacts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:20px; }
+@media(max-width:480px){ .contacts { grid-template-columns:1fr; } }
+.contact-card {
+  background:var(--bg2); border:1px solid var(--border);
+  padding:16px; border-radius:var(--radius);
+}
+.contact-lbl { font-family:var(--mono); font-size:9px; color:var(--text-d); letter-spacing:.12em; text-transform:uppercase; margin-bottom:4px; }
+.contact-num { font-size:40px; font-weight:900; color:var(--amber); line-height:1; }
+.contact-name { font-size:15px; color:var(--text); margin-top:3px; font-weight:600; }
+
+/* ── FAMILY PLAN ── */
+.fgrid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+@media(max-width:480px){ .fgrid { grid-template-columns:1fr; } }
+.ffield {
+  background:var(--bg2); border:1px solid var(--border2);
+  padding:14px 16px; border-radius:var(--radius);
+}
+.ffield label {
+  display:block; font-family:var(--mono); font-size:9px;
+  color:var(--text-d); letter-spacing:.12em; text-transform:uppercase; margin-bottom:8px;
+}
+.ffield input {
+  width:100%; background:transparent; border:none;
+  border-bottom:1px solid var(--border2); color:var(--amber);
+  font-family:var(--ar); font-size:15px; padding:5px 0; outline:none; direction:rtl;
+}
+.ffield input::placeholder { color:var(--border2); }
+
+/* ── PRIORITY ORDER ── */
+.porder {
+  background:var(--bg2); border:1px solid var(--border);
+  padding:18px; margin-top:18px; border-radius:var(--radius);
+}
+.porder-title { font-size:15px; font-weight:700; color:var(--green); margin-bottom:12px; }
+.pitem {
+  font-size:15px; color:var(--text); padding:8px 0;
+  border-bottom:1px solid var(--border); line-height:1.5;
+}
+.pitem:last-child { border-bottom:none; color:var(--text-d); font-size:14px; }
+.pnum { color:var(--amber); font-weight:700; margin-left:8px; }
+
+/* ── SHOP STYLES ── */
+.shop-cat { margin-bottom:28px; }
+.shop-cat-title {
+  font-family:var(--mono); font-size:10px; color:var(--amber);
+  letter-spacing:.18em; text-transform:uppercase;
+  margin-bottom:12px; padding-bottom:10px;
+  border-bottom:1px solid var(--border);
+}
+.shop-grid { display:flex; flex-direction:column; gap:8px; }
+.shop-note {
+  font-size:13px; color:var(--text-d); line-height:1.6;
+  padding:10px 14px; background:var(--bg2);
+  border-right:3px solid var(--amber-d);
+  margin-bottom:12px; border-radius:0 var(--radius) var(--radius) 0;
+}
+.shop-item {
+  display:flex; align-items:center; gap:14px;
+  background:var(--bg2); border:1px solid var(--border);
+  padding:14px 16px; text-decoration:none;
+  border-radius:var(--radius);
+  transition:background .12s, border-color .12s;
+}
+.shop-item:hover { background:var(--bg3); border-color:var(--border2); }
+.shop-icon { font-size:20px; flex-shrink:0; }
+.shop-info { flex:1; }
+.shop-name { font-size:14px; font-weight:700; color:var(--text-b); margin-bottom:2px; }
+.shop-store { font-size:12px; color:var(--text-d); }
+.shop-arrow { font-size:16px; color:var(--amber); flex-shrink:0; }
+
+/* ── SHELTER ── */
+.shelter-row {
+  display:flex; align-items:center; gap:10px;
+  padding:8px 12px;
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:var(--radius);
+  font-size:14px; color:var(--text);
+  direction:ltr; text-align:left; margin-bottom:4px;
+}
+.shelter-row span { font-size:11px; color:var(--text-d); flex-shrink:0; }
+.shelter-row a { margin-right:auto; font-size:16px; text-decoration:none; }
+.shelter-row:hover { background:var(--bg3); }
+
+/* ── GOV FILTER BUTTONS ── */
+.gf-btn {
+  padding:7px 16px; background:var(--bg3); border:1px solid var(--border2);
+  color:var(--text-d); font-family:var(--ar); font-size:13px; font-weight:700;
+  cursor:pointer; border-radius:3px; transition:all .15s;
+}
+.gf-btn:hover { color:var(--text); border-color:var(--amber); }
+
+::-webkit-scrollbar { width:5px; height:5px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:var(--border2); border-radius:3px; }
+
+@media(max-width:600px){
+  header { padding:18px 16px; }
+  header h1 { font-size:28px; }
+  .section { padding:18px 16px; }
+  .nav-btn { padding:12px 14px; font-size:12px; }
+}
+
+@media print {
+  .threat-bar,.nav,.progress-wrap { display:none; }
+  .section { display:block!important; page-break-inside:avoid; max-width:100%; }
+  body { background:#fff; color:#111; }
+}
 </style>
 </head>
 <body>
 
 <div class="threat-bar">
   <div class="pulse"></div>
-  <span>خطة الطوارئ — الكويت · تحديث مارس ٢٠٢٦</span>
-  <span class="en-ref">IRAN THREATENS TO DESTROY MIDDLE EAST INFRASTRUCTURE · THE GUARDIAN · 22 MAR 2026</span>
+  <span>خطة التجهيز المنزلي — الكويت</span>
+  <span class="en-ref">KUWAIT HOME PREPAREDNESS GUIDE · 2026</span>
 </div>
 
 <header>
-  <div class="eyebrow">// بروتوكول الطوارئ — سيناريو محدد</div>
+  <div class="eyebrow">دليل التجهيز المنزلي — الكويت</div>
   <h1>جهّز <em>نفسك</em></h1>
-  <div class="header-sub">دليل التجهيز المنزلي — خطة الطوارئ</div>
+  <div class="header-sub">خطوات بسيطة تستغرق يوماً واحداً — تجهيز منزلي للطوارئ</div>
   <div class="chips">
-    <div class="chip">🎯 محطة الزور الشمالية — كهرباء</div>
-    <div class="chip">🎯 مجمع الزور الجنوبي — تحلية</div>
-
+    <span class="chip">📋 ٣٠ بند للتجهيز</span>
+    <span class="chip">🗺️ مراكز الإيواء</span>
+    <span class="chip">🛒 مصادر التجهيز</span>
+    <span class="chip">📰 آخر الأخبار</span>
   </div>
 </header>
 
-<div class="stats">
-  <div class="stat">
-    <div class="stat-num">١٤</div>
-    <div class="stat-unit">DAYS · أيام</div>
-    <div class="stat-label">المخزون المستهدف من الماء والطعام — كافٍ لأسبوعين</div>
+<div class="key-facts">
+  <div class="kf-item">
+    <div class="kf-why">استهدف</div>
+    <span class="kf-num">١٤ يوم</span>
+    <span class="kf-label">مخزون ماء وطعام في المنزل</span>
   </div>
-  <div class="stat">
-    <div class="stat-num r">٧٢</div>
-    <div class="stat-unit r">HOURS · ساعة</div>
-    <div class="stat-label r">يبدأ بعدها نقص الماء — لهذا المخزون المسبق ضروري</div>
+  <div class="kf-divider"></div>
+  <div class="kf-item">
+    <div class="kf-why">احتفظ بـ</div>
+    <span class="kf-num">٥٠٪+</span>
+    <span class="kf-label">وقود في خزان سيارتك دائماً</span>
   </div>
-  <div class="stat">
-    <div class="stat-num">٥٠٪</div>
-    <div class="stat-unit">FUEL MINIMUM · وقود</div>
-    <div class="stat-label">لا تدع خزان سيارتك ينزل عن النصف أبداً</div>
+  <div class="kf-divider"></div>
+  <div class="kf-item">
+    <div class="kf-why">جهّز</div>
+    <span class="kf-num">٣٠ بند</span>
+    <span class="kf-label">قائمة تجهيز منزلية كاملة</span>
   </div>
 </div>
 
@@ -327,25 +529,26 @@
   <button class="nav-btn" onclick="show('s3',this)">٠٣ · أزمة المياه</button>
   <button class="nav-btn" onclick="show('s4',this)">٠٤ · انقطاع الكهرباء</button>
   <button class="nav-btn" onclick="show('s5',this)">٠٥ · الإخلاء</button>
-  <button class="nav-btn" onclick="show('s6',this)">٠٦ · الأرقام والخطة</button>
-  <button class="nav-btn" onclick="show('s7',this)">٠٧ · مراكز الإيواء</button>
-  <button class="nav-btn" onclick="show('s8',this)">٠٨ · مصادر التجهيز</button>
+  <button class="nav-btn" onclick="show('s6',this)">٠٦ · الخطة العائلية</button>
+  <button class="nav-btn" onclick="show('s8',this)">٠٧ · مصادر التجهيز</button>
+  <button class="nav-btn" onclick="show('s9',this)">٠٨ · آخر الأخبار</button>
+  <button class="nav-btn" onclick="show('s10',this)">أرقام الطوارئ</button>
 </div>
 
-<!-- S0 -->
+
 <div class="section active" id="s0">
 
   <!-- SINGLE BIG MESSAGE -->
   <div style="padding:28px 24px 24px;text-align:center;border-bottom:1px solid var(--border);margin-bottom:24px;">
-    <div style="font-family:var(--mono);font-size:10px;color:var(--red);letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px;">⚠ تهديد نشط — الحرب جارية الآن</div>
+    <div style="font-family:var(--mono);font-size:10px;color:var(--red);letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px;">دليل التجهيز المنزلي</div>
     <div style="font-size:28px;font-weight:900;color:var(--text-b);line-height:1.35;margin-bottom:12px;">
       الكويت تعيش على<br><em style="color:var(--amber);">٩٠٪ ماء محلّى</em><br>
-      <span style="font-size:20px;color:var(--text-d);">بلا احتياطي كافٍ</span>
+      <span style="font-size:20px;color:var(--text-d);"></span>
     </div>
     <div style="font-size:15px;color:var(--text-d);max-width:420px;margin:0 auto;line-height:1.7;">
       إذا ضُرب الزور — تحلية أو كهرباء — سيبدأ نقص الماء خلال
-      <strong style="color:var(--red);">٧٢ ساعة.</strong>
-      لا يوجد وقت للتسوق بعد الضربة.
+      ٧٢ ساعة.
+      هذه الخطة تساعدك على التجهيز المسبق البسيط.
     </div>
   </div>
 
@@ -361,13 +564,13 @@
     <div style="padding:20px 16px;text-align:center;border-left:1px solid var(--border);">
       <div style="font-size:36px;font-weight:900;color:var(--red);line-height:1;margin-bottom:6px;">٩٠٪</div>
       <div style="font-family:var(--mono);font-size:9px;color:var(--text-d);letter-spacing:.1em;margin-bottom:6px;">DESALINATED</div>
-      <div style="font-size:13px;color:var(--text-d);line-height:1.5;">من مياه شرب الكويت تأتي من التحلية — لا أنهار ولا آبار بديلة</div>
+      <div style="font-size:13px;color:var(--text-d);line-height:1.5;">من مياه شرب الكويت تأتي من التحلية</div>
     </div>
 
     <div style="padding:20px 16px;text-align:center;">
       <div style="font-size:36px;font-weight:900;color:var(--amber);line-height:1;margin-bottom:6px;">٤٥°</div>
       <div style="font-family:var(--mono);font-size:9px;color:var(--text-d);letter-spacing:.1em;margin-bottom:6px;">INDOOR HEAT</div>
-      <div style="font-size:13px;color:var(--text-d);line-height:1.5;">داخل المنزل بلا كيف صيفاً — خطر حقيقي على الأطفال والكبار</div>
+      <div style="font-size:13px;color:var(--text-d);line-height:1.5;">داخل المنزل بلا تكييف صيفاً — خطر حقيقي على الأطفال والكبار</div>
     </div>
 
   </div>
@@ -381,7 +584,7 @@
         <div style="font-size:24px;flex-shrink:0;">⚡</div>
         <div>
           <div style="font-size:16px;font-weight:700;color:var(--text-b);">محطة الزور الشمالية — كهرباء</div>
-          <div style="font-size:13px;color:var(--text-d);margin-top:2px;">قطع الكهرباء يؤثر على ضخ المياه أيضاً. لهذا الشحن المسبق مهم.</div>
+          <div style="font-size:13px;color:var(--text-d);margin-top:2px;">الكهرباء والمياه مرتبطتان — شحن الأجهزة مسبقاً يعطيك وقتاً كافياً.</div>
         </div>
       </div>
 
@@ -389,7 +592,7 @@
         <div style="font-size:24px;flex-shrink:0;">💧</div>
         <div>
           <div style="font-size:16px;font-weight:700;color:var(--text-b);">مجمع الزور الجنوبي — تحلية</div>
-          <div style="font-size:13px;color:var(--text-d);margin-top:2px;">٩٠٪ من مياه الكويت تأتي من هنا. المخزون المسبق يعطيك الوقت الكافي.</div>
+          <div style="font-size:13px;color:var(--text-d);margin-top:2px;">٩٠٪ من مياه الكويت من التحلية — المخزون المسبق يعطيك راحة البال.</div>
         </div>
       </div>
 
@@ -402,19 +605,19 @@
     <div style="display:flex;flex-direction:column;gap:10px;">
       <div style="display:flex;gap:10px;align-items:flex-start;">
         <span style="color:var(--amber);font-weight:700;flex-shrink:0;">→</span>
-        <span style="font-size:14px;color:var(--text);">بمجرد وقوع الضربة، محطات الوقود والمحلات والصيدليات تُغلق خلال ساعات</span>
+        <span style="font-size:14px;color:var(--text);">في أوقات الأزمات، المتاجر تشهد إقبالاً كبيراً — التجهيز المسبق يريحك</span>
       </div>
       <div style="display:flex;gap:10px;align-items:flex-start;">
         <span style="color:var(--amber);font-weight:700;flex-shrink:0;">→</span>
-        <span style="font-size:14px;color:var(--text);">ماء الشبكة قد يكون ملوثاً حتى لو استمر الضخ — لا تشربه بدون تصريح رسمي</span>
+        <span style="font-size:14px;color:var(--text);">من الأفضل الاعتماد على المياه المخزونة حتى يصدر تصريح رسمي بسلامة الشبكة</span>
       </div>
       <div style="display:flex;gap:10px;align-items:flex-start;">
         <span style="color:var(--amber);font-weight:700;flex-shrink:0;">→</span>
-        <span style="font-size:14px;color:var(--text);">الحرارة بلا كيف خطر حقيقي — الأطفال والكبار في خطر خلال ساعات</span>
+        <span style="font-size:14px;color:var(--text);">التبريد والترطيب مهمان جداً في الكويت — المروحة والماء الكافي يساعدان كثيراً</span>
       </div>
       <div style="display:flex;gap:10px;align-items:flex-start;">
         <span style="color:var(--red);font-weight:700;flex-shrink:0;">→</span>
-        <span style="font-size:14px;color:var(--text-b);font-weight:600;">كل ما في هذه الخطة ممكن تنجزه خلال يوم واحد — ابدأ الحين</span>
+        <span style="font-size:14px;color:var(--text-b);font-weight:600;">كل ما في هذه الخطة ممكن تنجزه خلال يوم واحد — والتجهيز يعطيك راحة البال</span>
       </div>
     </div>
   </div>
@@ -428,6 +631,7 @@
 </div>
 
 <!-- S1 -->
+
 <div class="section" id="s1">
   <div class="sec-head">
     <div class="sec-num">01</div>
@@ -436,7 +640,7 @@
       <div class="sec-desc">خطوات بسيطة تستغرق يوماً واحداً</div>
     </div>
   </div>
-  <div class="intro">⚡ هذه الخطوات كلها تستغرق يوماً واحداً. أنجزها الآن وانتهى الموضوع.</div>
+  <div class="intro">⚡ هذه الخطوات كلها تستغرق يوماً واحداً. التجهيز المسبق يريحك ويريح عائلتك.</div>
   <div class="checklist">
 
     <div class="ci lv-c" onclick="tog(this)">
@@ -461,7 +665,7 @@
       <div class="cbox"></div><div class="cc">
         <div class="badge bc"><span class="ico">🔴</span> عاجل جداً</div>
         <div class="ci-title">املأ خزان السيارة بالكامل — الحين</div>
-        <div class="ci-desc">الوقود يُغلق مبكراً في أوقات الأزمات. <strong>اجعل خزان السيارة ممتلئاً دائماً من الآن.</strong></div>
+        <div class="ci-desc">عشان ما تتوهق بعدين. <strong>اجعل خزان السيارة ممتلئاً دائماً من الآن.</strong></div>
         <div class="ci-en">Fill vehicle fuel tank — never let it drop below half from now on</div>
       </div>
     </div>
@@ -553,9 +757,11 @@
     <div class="mrow"><span>٢٠ جالون — عائلة من ٤ أفراد</span><span class="mval">= ٩.٥ يوم</span></div>
     <div class="mrow"><span>الحد الأدنى الموصى به (عائلة ٤)</span><span class="mval">+٤٠ جالون</span></div>
   </div>
+<div style="text-align:center;padding:0 0 8px;"><button onclick="show('s2', document.querySelectorAll('.nav-btn')[2])" style="background:var(--red);color:#fff;border:none;padding:16px;font-family:var(--ar);font-size:17px;font-weight:900;cursor:pointer;width:100%;letter-spacing:.02em;margin-top:24px;display:block;">← أثناء الضربة</button></div>
 </div>
 
 <!-- S2 -->
+
 <div class="section" id="s2">
   <div class="sec-head">
     <div class="sec-num">02</div>
@@ -564,7 +770,7 @@
       <div class="sec-desc">سمعت انفجار أو تحذير صواريخ — نفّذ بالترتيب فوراً</div>
     </div>
   </div>
-  <div class="intro">🔴 الترتيب مهم. نفّذ هذه الخطوات بهدوء وبالتسلسل.</div>
+  <div class="intro">نفّذ هذه الخطوات بالترتيب — الهدوء والتسلسل هما المفتاح.</div>
   <div class="checklist">
 
     <div class="ci lv-c" onclick="tog(this)">
@@ -614,16 +820,18 @@
 
   </div>
   <div class="never-box">
-    <div class="never-title">تجنّب هذه الأخطاء <span style="font-family:var(--mono);font-size:10px;color:var(--text-d);font-weight:400;margin-right:6px">AVOID</span></div>
+    <div class="never-title">تجنّب هذه الأشياء <span style="font-family:var(--mono);font-size:10px;color:var(--text-d);font-weight:400;margin-right:6px">AVOID</span></div>
     <div class="ni">تذهب لتصوير أو مشاهدة موقع الضربة</div>
     <div class="ni">تستخدم المصعد — السلالم فقط</div>
     <div class="ni">تضيء شمعة إذا كان هناك احتمال تسريب غاز</div>
     <div class="ni">تفتح النوافذ لتنظر ما يحدث</div>
     <div class="ni">تخرج لمساعدة أحد قبل انتهاء الضربة — ستصبح ضحية بدلاً من منقذ</div>
   </div>
+<div style="text-align:center;padding:0 0 8px;"><button onclick="show('s3', document.querySelectorAll('.nav-btn')[3])" style="background:var(--red);color:#fff;border:none;padding:16px;font-family:var(--ar);font-size:17px;font-weight:900;cursor:pointer;width:100%;letter-spacing:.02em;margin-top:24px;display:block;">← أزمة المياه</button></div>
 </div>
 
 <!-- S3 -->
+
 <div class="section" id="s3">
   <div class="sec-head">
     <div class="sec-num">03</div>
@@ -632,7 +840,7 @@
       <div class="sec-desc">بعد انقطاع المياه — كيف تدير ما عندك</div>
     </div>
   </div>
-  <div class="intro">💧 المياه المخزونة هي مخزونك الوحيد حتى تعود الإمدادات. هذه الخطوات تساعدك على إدارتها بشكل صحيح.</div>
+  <div class="intro">💧 المخزون المسبق يعطيك راحة البال. هذه الخطوات تساعدك على إدارة المياه بشكل صحيح إذا تأثرت الإمدادات.</div>
   <div class="checklist">
 
     <div class="ci lv-p" onclick="tog(this)">
@@ -770,9 +978,11 @@
 
     <div style="margin-top:10px;font-family:var(--mono);font-size:9px;color:var(--border2);letter-spacing:.08em;">SOURCE: CRISIS24 HEALTH INTELLIGENCE · MARCH 2026</div>
   </div>
+<div style="text-align:center;padding:0 0 8px;"><button onclick="show('s4', document.querySelectorAll('.nav-btn')[4])" style="background:var(--red);color:#fff;border:none;padding:16px;font-family:var(--ar);font-size:17px;font-weight:900;cursor:pointer;width:100%;letter-spacing:.02em;margin-top:24px;display:block;">← انقطاع الكهرباء</button></div>
 </div>
 
 <!-- S4 -->
+
 <div class="section" id="s4">
   <div class="sec-head">
     <div class="sec-num">04</div>
@@ -782,8 +992,8 @@
     </div>
   </div>
   <div class="heat">
-    <div class="heat-title">التبريد أولوية في الكويت</div>
-    <div class="heat-text">بلا كيف، الحرارة داخل المنزل صيفاً تتجاوز ٤٥°. الأطفال وكبار السن يحتاجون أولوية في التبريد والترطيب. المروحة + الماء يكفيان كحد أدنى.</div>
+    <div class="heat-title">التبريد أولوية في الكويت صيفاً</div>
+    <div class="heat-text">بلا تكييف، الحرارة داخل المنزل صيفاً تتجاوز ٤٥°. الأطفال وكبار السن يحتاجون أولوية في التبريد والترطيب. المروحة + الماء يكفيان كحد أدنى.</div>
   </div>
   <div class="checklist">
 
@@ -791,7 +1001,7 @@
       <div class="cbox"></div><div class="cc">
         <div class="badge bp"><span class="ico">🟢</span> أولوية</div>
         <div class="ci-title">افصل الأجهزة الكبيرة عن الكهرباء فوراً — مكيف، ثلاجة، غسالة</div>
-        <div class="ci-desc">عند عودة الكهرباء ستكون هناك <strong>طفرة كهربائية قد تحرق الأجهزة.</strong> افصلها الآن. أعد توصيلها واحداً واحداً ببطء.</div>
+        <div class="ci-desc">عند عودة الكهرباء بعد انقطاع، يُنصح بفصل الأجهزة الكبيرة مسبقاً وإعادة توصيلها تدريجياً لحمايتها.</div>
         <div class="ci-en">Unplug all large appliances — power surge on return will destroy them if connected</div>
       </div>
     </div>
@@ -840,15 +1050,17 @@
     <div class="mrow"><span>الفريزر نصف الممتلئ</span><span class="mval">٢٤ ساعة</span></div>
     <div class="mrow"><span>بعد انتهاء المدة</span><span class="mval">تخلّص منه</span></div>
   </div>
+<div style="text-align:center;padding:0 0 8px;"><button onclick="show('s5', document.querySelectorAll('.nav-btn')[5])" style="background:var(--red);color:#fff;border:none;padding:16px;font-family:var(--ar);font-size:17px;font-weight:900;cursor:pointer;width:100%;letter-spacing:.02em;margin-top:24px;display:block;">← الإخلاء</button></div>
 </div>
 
 <!-- S5 -->
+
 <div class="section" id="s5">
   <div class="sec-head">
     <div class="sec-num">05</div>
     <div>
       <div class="sec-title"><em>الإخلاء</em> <span class="en" data-en="Evacuation">EN</span></div>
-      <div class="sec-desc">إذا قررت المغادرة — خطوات الإخلاء الصحيحة</div>
+      <div class="sec-desc">إذا قررت المغادرة — خطوات التخطيط المسبق</div>
     </div>
   </div>
   <div class="intro">إذا قررت المغادرة، الخروج المبكر أسهل وأأمن من الانتظار. إليك ما تحتاج تجهّزه.</div>
@@ -857,8 +1069,8 @@
     <div class="ci lv-c" onclick="tog(this)">
       <div class="cbox"></div><div class="cc">
         <div class="badge bc"><span class="ico">🔴</span> قبل المغادرة</div>
-        <div class="ci-title">حقيبة الطوارئ جاهزة مسبقاً — لا تجمع الأشياء عند الإخلاء</div>
-        <div class="ci-desc"><strong>وثائق + أدوية + ماء ٣ أيام + طعام ٣ أيام + شاحن + نقود.</strong> حقيبة واحدة لكل شخص، جاهزة الآن.</div>
+        <div class="ci-title">حقيبة الطوارئ جاهزة مسبقاً — الحقيبة الجاهزة تريحك وقت السفر</div>
+        <div class="ci-desc"><strong>وثائق + أدوية + ماء ٣ أيام + طعام ٣ أيام + شاحن + نقود.</strong> حقيبة واحدة لكل شخص — جاهزة مسبقاً يريحك وقت السفر.</div>
         <div class="ci-en">Docs, meds, 3-day water + food, charger, cash. One bag per person, ready now</div>
       </div>
     </div>
@@ -867,7 +1079,7 @@
       <div class="cbox"></div><div class="cc">
         <div class="badge bi"><span class="ico">🟡</span> مهم</div>
         <div class="ci-title">اعرف مسارين للخروج من الكويت مسبقاً</div>
-        <div class="ci-desc"><strong>المسار ١:</strong> مطار الكويت الدولي. <strong>المسار ٢:</strong> منفذ النويصيب / الجهراء البري نحو السعودية. ادرسهما الآن.</div>
+        <div class="ci-desc"><strong>المسار ١:</strong> مطار الكويت الدولي (إذا كان مفتوحاً). <strong>المسار ٢:</strong> منفذ النويصيب / الجهراء البري نحو السعودية. ادرسهما الآن.</div>
         <div class="ci-en">Route 1: Kuwait International Airport · Route 2: Nuwaiseeb / Jahra land crossing → Saudi Arabia</div>
       </div>
     </div>
@@ -885,7 +1097,7 @@
       <div class="cbox"></div><div class="cc">
         <div class="badge bi"><span class="ico">🟡</span> مهم</div>
         <div class="ci-title">لا تنتظر الأمر الرسمي إذا كان الوضع يتدهور بسرعة</div>
-        <div class="ci-desc"><strong>الخروج المبكر أسلم بكثير.</strong> السلطات قد تتأخر لأسباب سياسية. إذا رأيت تدهوراً واضحاً، اتخذ قرارك.</div>
+        <div class="ci-desc"><strong>الخروج المبكر أسهل وأهدأ من الانتظار.</strong> لا تنتظر اللحظة الأخيرة — التخطيط المسبق يعطيك خيارات أكثر.</div>
         <div class="ci-en">Early departure is vastly safer — authorities may delay for political reasons</div>
       </div>
     </div>
@@ -899,98 +1111,350 @@
     <div class="pitem"><span class="pnum">٤.</span> حقيبة الطوارئ — ماء وطعام ٣ أيام + شاحن + نقود</div>
     <div class="pitem">كل شيء آخر قابل للاستبدال. لا تخاطر بحياتك من أجل الممتلكات.</div>
   </div>
+<div style="text-align:center;padding:0 0 8px;"><button onclick="show('s6', document.querySelectorAll('.nav-btn')[6])" style="background:var(--red);color:#fff;border:none;padding:16px;font-family:var(--ar);font-size:17px;font-weight:900;cursor:pointer;width:100%;letter-spacing:.02em;margin-top:24px;display:block;">← الأرقام والخطة</button></div>
 </div>
 
 <!-- S6 -->
+
 <div class="section" id="s6">
   <div class="sec-head">
-    <div class="sec-num">06</div>
-    <div>
-      <div class="sec-title">أرقام الطوارئ <em>وخطتنا العائلية</em> <span class="en" data-en="Emergency Contacts & Family Plan">EN</span></div>
-      <div class="sec-desc">أرقام الكويت الرسمية + خطتك الشخصية</div>
+    <div class="sec-num">06 · FAMILY PLAN</div>
+    <div class="sec-title">الخطة <em>العائلية</em></div>
+    <div class="sec-desc">خطة طوارئ منزلية — اضغط على كل قسم لفتحه</div>
+  </div>
+
+  <!-- INTRO -->
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin-bottom:20px;">
+    <div style="font-size:15px;font-weight:700;color:var(--text-b);margin-bottom:8px;">📋 خطة طوارئ منزلية</div>
+    <div style="font-size:14px;color:var(--text-d);line-height:1.75;">
+      هذه الخطة تساعدك على تنظيم معلومات عائلتك في مكان واحد. تستغرق حوالي ٢٠ دقيقة. يمكنك تخطي أي قسم والعودة إليه لاحقاً.<br><br>
+      بعد الانتهاء، <strong style="color:var(--text);">احفظها واطبعها وضعها مع طقم الطوارئ</strong> — وتأكد أن كل أفراد الأسرة يعرفون مكانها.
     </div>
   </div>
 
-  <div style="font-size:13px;font-weight:700;color:var(--text-d);letter-spacing:.06em;margin-bottom:12px;text-transform:uppercase">
-    أرقام طوارئ الكويت <span style="font-family:var(--mono);font-size:9px">KUWAIT EMERGENCY NUMBERS</span>
-  </div>
-  <div class="contacts">
-    <div class="contact-card">
-      <div class="contact-lbl">General Emergency · الطوارئ العامة</div>
-      <div class="contact-num">١١٢</div>
-      <div class="contact-name">الطوارئ العامة</div>
+  <!-- COLLAPSIBLE FORM SECTIONS -->
+  <div id="family-plan-form">
+
+
+  <style>
+    .acc-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 6px;
+      overflow: hidden;
+    }
+    .acc-header {
+      width: 100%; display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--bg2); border: none;
+      font-family: var(--ar); font-size: 15px; font-weight: 700;
+      color: var(--text-b); cursor: pointer; text-align: right;
+      direction: rtl; transition: background .12s;
+      gap: 12px;
+    }
+    .acc-header:hover { background: var(--bg3); }
+    .acc-header.open { background: var(--bg3); border-bottom: 1px solid var(--border); }
+    .acc-arrow {
+      font-size: 20px; color: var(--text-d);
+      transition: transform .2s; flex-shrink: 0;
+      display: inline-block;
+    }
+    .acc-arrow.open { transform: rotate(90deg); color: var(--amber); }
+    .acc-body { background: var(--bg2); }
+    .acc-inner { padding: 16px; }
+  </style>
+    <div class="acc-item" id="fp1">
+      <button class="acc-header" onclick="toggleAcc('fp1')">
+        <span>🏠 المنزل</span>
+        <span class="acc-arrow" id="arr-fp1">›</span>
+      </button>
+      <div class="acc-body" id="body-fp1" style="display:none;">
+        <div class="acc-inner">
+      <div class="fp-two">
+        <div class="fp-field"><label>غرفة الإيواء</label><input type="text" placeholder="مثال: غرفة النوم الرئيسية، طابق 2"></div>
+        <div class="fp-field"><label>نقطة التجمع العائلية</label><input type="text" placeholder="مكان واضح خارج المنزل"></div>
+      </div>
+        </div>
+      </div>
     </div>
-    <div class="contact-card">
-      <div class="contact-lbl">Ambulance · الإسعاف</div>
-      <div class="contact-num">٧٧٧</div>
-      <div class="contact-name">الإسعاف</div>
+    <div class="acc-item" id="fp2">
+      <button class="acc-header" onclick="toggleAcc('fp2')">
+        <span>🧮 حاسبة المخزون</span>
+        <span class="acc-arrow" id="arr-fp2">›</span>
+      </button>
+      <div class="acc-body" id="body-fp2" style="display:none;">
+        <div class="acc-inner">
+<!-- People count -->
+    <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <div style="font-size:14px;font-weight:700;color:var(--text-b);">عدد أفراد الأسرة</div>
+      <div style="display:flex;align-items:center;gap:10px;margin-right:auto;">
+        <button onclick="changePeople(-1)" style="width:32px;height:32px;border-radius:50%;background:var(--bg2);border:1px solid var(--border2);color:var(--text-b);font-size:18px;cursor:pointer;line-height:1;">−</button>
+        <span id="people-count" style="font-size:22px;font-weight:900;color:var(--amber);min-width:30px;text-align:center;">٤</span>
+        <button onclick="changePeople(1)" style="width:32px;height:32px;border-radius:50%;background:var(--bg2);border:1px solid var(--border2);color:var(--text-b);font-size:18px;cursor:pointer;line-height:1;">+</button>
+      </div>
     </div>
-    <div class="contact-card">
-      <div class="contact-lbl">Fire Department · الإطفاء</div>
-      <div class="contact-num">٩١١</div>
-      <div class="contact-name">الإطفاء</div>
+
+    <!-- Supply rows -->
+    <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px;">
+
+      <div style="display:grid;grid-template-columns:1fr 64px 72px 36px;gap:0;margin-bottom:6px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;">
+        <div style="font-size:10px;color:var(--text-d);font-weight:700;letter-spacing:.04em;padding:7px 12px;background:var(--bg3);">المستلزم</div>
+        <div style="font-size:10px;color:var(--text-d);font-weight:700;text-align:center;padding:7px 6px;background:var(--bg3);border-right:1px solid var(--border);">المطلوب</div>
+        <div style="font-size:10px;color:var(--text-d);font-weight:700;text-align:center;padding:7px 6px;background:var(--bg3);border-right:1px solid var(--border);">عندي</div>
+        <div style="font-size:10px;color:var(--text-d);font-weight:700;text-align:center;padding:7px 4px;background:var(--bg3);">حال</div>
+      </div>
+
+      <!-- Water -->
+      <div class="supply-row" data-item="water" data-per-person="14" data-unit="جالون">
+        <div class="sr-name">💧 ماء (جالون)</div>
+        <div class="sr-needed" id="need-water">—</div>
+        <input class="sr-input" type="number" min="0" placeholder="0" oninput="calcSupply()" id="have-water">
+        <div class="sr-status" id="status-water">—</div>
+      </div>
+
+      <!-- Food -->
+      <div class="supply-row" data-item="food" data-per-person="14" data-unit="يوم">
+        <div class="sr-name">🥫 طعام (أيام للفرد)</div>
+        <div class="sr-needed" id="need-food">—</div>
+        <input class="sr-input" type="number" min="0" placeholder="0" oninput="calcSupply()" id="have-food">
+        <div class="sr-status" id="status-food">—</div>
+      </div>
+
+      <!-- Power bank -->
+      <div class="supply-row" data-item="power" data-per-person="0" data-unit="جهاز" data-fixed="1">
+        <div class="sr-name">🔋 باور ستيشن / باور بانك</div>
+        <div class="sr-needed" id="need-power">١+</div>
+        <input class="sr-input" type="number" min="0" placeholder="0" oninput="calcSupply()" id="have-power">
+        <div class="sr-status" id="status-power">—</div>
+      </div>
+
+      <!-- N95 masks -->
+      <div class="supply-row" data-item="masks" data-per-person="3" data-unit="كمام">
+        <div class="sr-name">😷 كمام N95</div>
+        <div class="sr-needed" id="need-masks">—</div>
+        <input class="sr-input" type="number" min="0" placeholder="0" oninput="calcSupply()" id="have-masks">
+        <div class="sr-status" id="status-masks">—</div>
+      </div>
+
+      <!-- Medications -->
+      <div class="supply-row" data-item="meds" data-per-person="14" data-unit="يوم">
+        <div class="sr-name">💊 أدوية (أيام مخزون)</div>
+        <div class="sr-needed" id="need-meds">—</div>
+        <input class="sr-input" type="number" min="0" placeholder="0" oninput="calcSupply()" id="have-meds">
+        <div class="sr-status" id="status-meds">—</div>
+      </div>
+
+      <!-- Flashlights -->
+      <div class="supply-row" data-item="torch" data-per-person="0" data-unit="كشاف" data-fixed="2">
+        <div class="sr-name">🔦 كشافات / فلاشلايت</div>
+        <div class="sr-needed" id="need-torch">٢+</div>
+        <input class="sr-input" type="number" min="0" placeholder="0" oninput="calcSupply()" id="have-torch">
+        <div class="sr-status" id="status-torch">—</div>
+      </div>
+
+      <!-- Radio -->
+      <div class="supply-row" data-item="radio" data-per-person="0" data-unit="جهاز" data-fixed="1">
+        <div class="sr-name">📻 راديو (بطاريات/دينامو)</div>
+        <div class="sr-needed" id="need-radio">١</div>
+        <input class="sr-input" type="number" min="0" placeholder="0" oninput="calcSupply()" id="have-radio">
+        <div class="sr-status" id="status-radio">—</div>
+      </div>
+
     </div>
-    <div class="contact-card">
-      <div class="contact-lbl">Police · الشرطة</div>
-      <div class="contact-num">١١٢</div>
-      <div class="contact-name">الشرطة</div>
+
+    <!-- Overall score -->
+    <div id="supply-summary" style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:14px 16px;text-align:center;display:none;">
+      <div id="summary-text" style="font-size:15px;font-weight:700;margin-bottom:4px;"></div>
+      <div id="summary-sub" style="font-size:13px;color:var(--text-d);"></div>
     </div>
+
   </div>
 
-  <div style="font-size:13px;font-weight:700;color:var(--text-d);letter-spacing:.06em;margin-bottom:12px;margin-top:22px;text-transform:uppercase">
-    خطتنا العائلية <span style="font-family:var(--mono);font-size:9px">OUR FAMILY PLAN — FILL IN</span>
-  </div>
-  <div class="fgrid">
-    <div class="ffield"><label>غرفة الإيواء · Shelter Room</label><input type="text" placeholder="مثال: غرفة النوم الرئيسية، الطابق الثاني"></div>
-    <div class="ffield"><label>نقطة التجمع العائلية · Meeting Point</label><input type="text" placeholder="عنوان أو معلم محدد"></div>
-    <div class="ffield"><label>مخزون الماء (جالون) · Water Stored</label><input type="text" placeholder="مثال: ٤٠ جالون"></div>
-    <div class="ffield"><label>مخزون الطعام (أيام) · Food Supply</label><input type="text" placeholder="مثال: ١٤ يوم"></div>
-    <div class="ffield"><label>مسار إخلاء ١ · Evac Route 1</label><input type="text" placeholder="مثال: مطار الكويت الدولي"></div>
-    <div class="ffield"><label>مسار إخلاء ٢ · Evac Route 2</label><input type="text" placeholder="مثال: منفذ النويصيب — السعودية"></div>
-    <div class="ffield"><label>سفارتي + رقم الطوارئ · My Embassy</label><input type="text" placeholder="اسم السفارة ورقم الطوارئ"></div>
-    <div class="ffield"><label>جهة تواصل خارج الكويت · Out-of-Country Contact</label><input type="text" placeholder="الاسم ورقم الهاتف"></div>
-  </div>
-
-  <div style="margin-top:22px;padding:14px 16px;background:var(--bg2);border:1px solid var(--border);font-size:13px;color:var(--text-d);line-height:1.7;text-align:center">
-    هذا الدليل للتوعية المدنية العامة — اتبع دائماً التعليمات الرسمية لسلطات الدفاع المدني الكويتية<br>
-    <span style="font-family:var(--mono);font-size:9px;color:var(--border2);letter-spacing:.1em">جهّز نفسك — الكويت · ٢٠٢٦ · CIVILIAN PREPAREDNESS GUIDE</span>
-  </div>
-</div>
-
-<script>
-  function show(id, btn) {
-    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    btn.classList.add('active');
-    updateP();
-  }
-  function tog(el) { el.classList.toggle('done'); updateP(); }
-  function updateP() {
-    const all = document.querySelectorAll('.ci');
-    const done = document.querySelectorAll('.ci.done');
-    const pct = all.length ? done.length / all.length * 100 : 0;
-    document.getElementById('pf').style.width = pct + '%';
-    const toAr = n => n.toString().replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
-    document.getElementById('pc').textContent = toAr(done.length) + ' / ' + toAr(all.length) + ' بند مكتمل';
-  }
-  updateP();
-</script>
-
-<!-- S7 SHELTERS -->
-<div class="section" id="s7">
-  <div class="sec-head">
-    <div class="sec-num">07</div>
-    <div>
-      <div class="sec-title">مراكز <em>الإيواء</em> <span class="en" data-en="Civil Defence Shelter Locations">EN</span></div>
-      <div class="sec-desc">المدارس الرسمية المعتمدة من الدفاع المدني — ١٢٩ موقع في ٦ محافظات</div>
+  <style>
+    .supply-row {
+      display: grid;
+      grid-template-columns: 1fr 64px 72px 36px;
+      gap: 0; align-items: center;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      margin-bottom: 4px;
+    }
+    .sr-name {
+      font-size: 13px; color: var(--text);
+      padding: 10px 12px; border-left: 1px solid var(--border);
+    }
+    .sr-needed {
+      font-family: var(--mono); font-size: 13px;
+      color: var(--amber); text-align: center; font-weight: 700;
+      padding: 10px 6px; border-left: 1px solid var(--border);
+      background: var(--bg3);
+    }
+    .sr-input {
+      width: 100%; background: var(--bg3);
+      border: none; border-left: 1px solid var(--border2);
+      color: var(--text-b); font-family: var(--ar); font-size: 15px;
+      font-weight: 700; padding: 10px 6px; outline: none;
+      text-align: center; direction: ltr;
+    }
+    .sr-input:focus { background: var(--bg2); color: var(--amber); }
+    .sr-status {
+      font-size: 16px; text-align: center; padding: 10px 4px;
+    }
+  </style>
+        </div>
+      </div>
     </div>
-  </div>
+    <div class="acc-item" id="fp3">
+      <button class="acc-header" onclick="toggleAcc('fp3')">
+        <span>👨‍👩‍👧‍👦 أفراد الأسرة والأدوية</span>
+        <span class="acc-arrow" id="arr-fp3">›</span>
+      </button>
+      <div class="acc-body" id="body-fp3" style="display:none;">
+        <div class="acc-inner">
+      <div id="family-members">
+        <div class="fp-person" id="person-1">
+          <div class="fp-person-name">👤 الفرد ١</div>
+          <div class="fp-two" style="margin-bottom:8px">
+            <div class="fp-field"><label>الاسم</label><input type="text" placeholder="الاسم"></div>
+            <div class="fp-field"><label>رقم الهاتف</label><input type="tel" placeholder="رقم الهاتف" dir="ltr"></div>
+          </div>
+          <div class="fp-field"><label>أمراض مزمنة / أدوية (اذكر الجرعة)</label><textarea rows="2" placeholder="مثال: ضغط — أملوديبين 5mg مرة يومياً، مخزون 30 حبة"></textarea></div>
+        </div>
+      </div>
+      <button class="fp-add-btn" onclick="addPerson()">+ أضف فرداً آخر</button>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item" id="fp4">
+      <button class="acc-header" onclick="toggleAcc('fp4')">
+        <span>📞 جهات الاتصال</span>
+        <span class="acc-arrow" id="arr-fp4">›</span>
+      </button>
+      <div class="acc-body" id="body-fp4" style="display:none;">
+        <div class="acc-inner">
+      <div class="fp-two">
+        <div class="fp-field"><label>جهة تواصل خارج الكويت</label><input type="text" placeholder="الاسم + رقم الهاتف"></div>
+        <div class="fp-field"><label>سفارة / رقم طوارئ</label><input type="text" placeholder="اسم السفارة + الرقم"></div>
+      </div>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item" id="fp5">
+      <button class="acc-header" onclick="toggleAcc('fp5')">
+        <span>🚗 الإخلاء</span>
+        <span class="acc-arrow" id="arr-fp5">›</span>
+      </button>
+      <div class="acc-body" id="body-fp5" style="display:none;">
+        <div class="acc-inner">
+      <div class="fp-two">
+        <div class="fp-field"><label>مسار ١</label><input type="text" placeholder="مثال: مطار الكويت (تحقق من حالته أولاً)"></div>
+        <div class="fp-field"><label>مسار ٢</label><input type="text" placeholder="مثال: منفذ النويصيب / الجهراء البري"></div>
+      </div>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item" id="fp6">
+      <button class="acc-header" onclick="toggleAcc('fp6')">
+        <span>👶 خطة الأطفال</span>
+        <span class="acc-arrow" id="arr-fp6">›</span>
+      </button>
+      <div class="acc-body" id="body-fp6" style="display:none;">
+        <div class="acc-inner">
+      <div class="fp-grid">
+        <div class="fp-field"><label>اسم المدرسة / الحضانة</label><input type="text" placeholder="اسم المدرسة"></div>
+        <div class="fp-field"><label>الشخص المخوّل باصطحاب الأطفال (غير الوالدين)</label><input type="text" placeholder="الاسم + رقم الهاتف"></div>
+        <div class="fp-field"><label>تعليمات خاصة</label><input type="text" placeholder="مثال: نقطة التجمع أمام المدرسة"></div>
+      </div>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item" id="fp7">
+      <button class="acc-header" onclick="toggleAcc('fp7')">
+        <span>🐾 الحيوانات الأليفة</span>
+        <span class="acc-arrow" id="arr-fp7">›</span>
+      </button>
+      <div class="acc-body" id="body-fp7" style="display:none;">
+        <div class="acc-inner">
+      <div class="fp-two">
+        <div class="fp-field"><label>نوع الحيوان واسمه</label><input type="text" placeholder="مثال: كلب — لوكي"></div>
+        <div class="fp-field"><label>مكان إيوائه عند الطوارئ</label><input type="text" placeholder="مثال: بيت الأهل، عيادة بيطرية"></div>
+      </div>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item" id="fp8">
+      <button class="acc-header" onclick="toggleAcc('fp8')">
+        <span>🏥 الطبيب والتأمين</span>
+        <span class="acc-arrow" id="arr-fp8">›</span>
+      </button>
+      <div class="acc-body" id="body-fp8" style="display:none;">
+        <div class="acc-inner">
+      <div class="fp-two">
+        <div class="fp-field"><label>طبيب الأسرة + رقمه</label><input type="text" placeholder="اسم الدكتور + الرقم"></div>
+        <div class="fp-field"><label>أقرب مستشفى / عيادة</label><input type="text" placeholder="اسم المستشفى + رقمه"></div>
+        <div class="fp-field"><label>تأمين صحي — الشركة + رقم البوليصة</label><input type="text" placeholder="اسم الشركة + الرقم"></div>
+        <div class="fp-field"><label>تأمين المنزل / السيارة</label><input type="text" placeholder="اسم الشركة + الرقم"></div>
+      </div>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item" id="fp9">
+      <button class="acc-header" onclick="toggleAcc('fp9')">
+        <span>🔧 مرافق المنزل — مواقع الإيقاف الطارئ</span>
+        <span class="acc-arrow" id="arr-fp9">›</span>
+      </button>
+      <div class="acc-body" id="body-fp9" style="display:none;">
+        <div class="acc-inner">
+      <div class="fp-two">
+        <div class="fp-field"><label>موقع صمام المياه الرئيسي</label><input type="text" placeholder="مثال: تحت المغسلة الرئيسية"></div>
+        <div class="fp-field"><label>موقع لوحة الكهرباء الرئيسية</label><input type="text" placeholder="مثال: مدخل المنزل، الجهة اليمنى"></div>
+        <div class="fp-field"><label>موقع صمام الغاز الرئيسي</label><input type="text" placeholder="مثال: خارج المطبخ"></div>
+        <div class="fp-field"><label>موقع طفاية الحريق</label><input type="text" placeholder="مثال: المطبخ، آخر صيانة: ____"></div>
+      </div>
+      <div style="background:rgba(240,168,32,.07);border:1px solid rgba(240,168,32,.2);border-radius:var(--radius);padding:10px 14px;font-size:13px;color:var(--text-d);margin-top:10px;">
+        💡 تأكد أن كل أفراد الأسرة يعرفون كيف يوقفون الماء والكهرباء والغاز
+      </div>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item" id="fp10">
+      <button class="acc-header" onclick="toggleAcc('fp10')">
+        <span>🤝 جيران قد يحتاجون مساعدة</span>
+        <span class="acc-arrow" id="arr-fp10">›</span>
+      </button>
+      <div class="acc-body" id="body-fp10" style="display:none;">
+        <div class="acc-inner">
+      <div class="fp-two">
+        <div class="fp-field"><label>الجار ١ — الاسم والرقم</label><input type="text" placeholder="اسم + رقم الهاتف"></div>
+        <div class="fp-field"><label>الجار ٢ — الاسم والرقم</label><input type="text" placeholder="اسم + رقم الهاتف"></div>
+      </div>
+      <div style="background:rgba(40,192,112,.06);border:1px solid rgba(40,192,112,.2);border-radius:var(--radius);padding:10px 14px;font-size:13px;color:var(--text-d);margin-top:8px;">
+        ✓ كبار السن، المرضى، الأشخاص الذين يعيشون لوحدهم
+      </div>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item" id="fp11">
+      <button class="acc-header" onclick="toggleAcc('fp11')">
+        <span>🏫 مراكز الإيواء — المدارس الرسمية</span>
+        <span class="acc-arrow" id="arr-fp11">›</span>
+      </button>
+      <div class="acc-body" id="body-fp11" style="display:none;">
+        <div class="acc-inner">
+          <div style="font-size:13px;color:var(--text-d);margin-bottom:14px;padding:10px 14px;background:var(--bg3);border-radius:var(--radius);">
+            ١٢٩ مدرسة معتمدة من الدفاع المدني كمراكز إيواء في ٦ محافظات
+          </div>
+          <div id="shelter-content" style="display:none;">
+      <div style="font-size:13px;color:var(--text-d);margin-bottom:14px;padding:10px 14px;background:var(--bg3);border-radius:var(--radius);">
+        ١٢٩ مدرسة معتمدة من الدفاع المدني كمراكز إيواء في ٦ محافظات
+      </div>
+      </div>
 
   <div style="background:rgba(224,53,53,.07);border:1px solid var(--red-d);padding:14px 18px;margin-bottom:20px;display:flex;align-items:flex-start;gap:12px;">
     <div style="font-size:20px;flex-shrink:0;">🚨</div>
     <div>
-      <div style="font-size:15px;font-weight:700;color:var(--text-b);margin-bottom:4px;">في حالة الطوارئ — توجّه إلى أقرب مبنى في القائمة أدناه</div>
+   e="font-size:15px;font-weight:700;color:var(--text-b);margin-bottom:4px;">في حالة الطوارئ — توجّه إلى أقرب مبنى في القائمة أدناه</div>
       <div style="font-size:13px;color:var(--text-d);">هذه المدارس هي مقار الإيواء الرسمية المعتمدة من الدفاع المدني الكويتي · In an emergency go directly to the nearest building on this list</div>
     </div>
   </div>
@@ -1180,41 +1644,31 @@
     </div>
   </div>
 
-  </div><!-- end shelterList -->
-
-  <div style="margin-top:20px;padding:12px 16px;background:var(--bg2);border:1px solid var(--border);font-family:var(--mono);font-size:10px;color:var(--border2);letter-spacing:.08em;">
-    المصدر: @3oudotcom · وزارة الداخلية الكويتية · SOURCE: @3OUDOTCOM · MOI KUWAIT · moi.gov.kw/civildefence/shelters
   </div>
+        </div>
+      </div>
+    
+
+  <!-- PRINT BUTTON -->
+    <button onclick="printFamilyPlan()"
+      style="margin-top:16px;width:100%;padding:14px;background:var(--bg2);border:1px solid var(--border2);
+             color:var(--text-b);font-family:var(--ar);font-size:16px;font-weight:700;cursor:pointer;
+             border-radius:var(--radius);display:flex;align-items:center;justify-content:center;gap:10px;">
+      🖨️ احفظ الخطة العائلية كـ PDF
+    </button>
+    <div style="margin-top:6px;font-size:12px;color:var(--text-d);text-align:center;">
+      اضغط الزر ثم اختر "Save as PDF" أو "حفظ بصيغة PDF"
+    </div>
+  
+    <div style="margin-top:16px;padding:14px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);font-size:12px;color:var(--text-d);line-height:1.7;text-align:center">
+      هذا الدليل للتوعية المدنية العامة — اتبع دائماً التعليمات الرسمية لسلطات الدفاع المدني الكويتية
+    </div>
+  
+  <div style="text-align:center;padding:0 0 8px;"><button onclick="show('s7', document.querySelectorAll('.nav-btn')[6])" style="background:var(--red);color:#fff;border:none;padding:16px;font-family:var(--ar);font-size:17px;font-weight:900;cursor:pointer;width:100%;letter-spacing:.02em;margin-top:24px;display:block;">← مصادر التجهيز</button></div>
+
 </div>
 
-<style>
-.shelter-row {
-  display:flex; align-items:center; gap:10px;
-  padding:8px 12px;
-  background:var(--bg2); border:1px solid var(--border);
-  font-size:14px; color:var(--text);
-  direction:ltr; text-align:left;
-}
-.shelter-row span { font-size:11px; color:var(--text-d); flex-shrink:0; }
-.shelter-row a { margin-right:auto; font-size:16px; text-decoration:none; }
-.shelter-row:hover { background:var(--bg3); }
-</style>
 
-<script>
-function filterGov(gov) {
-  document.querySelectorAll('.gov-block').forEach(b => {
-    b.style.display = (gov === 'all' || b.dataset.gov === gov) ? 'block' : 'none';
-  });
-  document.querySelectorAll('.gf-btn').forEach(btn => {
-    btn.style.background = 'var(--bg3)';
-    btn.style.fontWeight = '700';
-  });
-  event.currentTarget.style.background = 'var(--amber)';
-  event.currentTarget.style.color = 'var(--bg)';
-}
-</script>
-
-<!-- S8 -->
 <div class="section" id="s8">
   <div class="sec-head">
     <div class="sec-num">08</div>
@@ -1344,7 +1798,7 @@ function filterGov(gov) {
   <!-- PORTABLE COOLING -->
   <div class="shop-cat">
     <div class="shop-cat-title">❄️ تبريد متنقل · PORTABLE COOLING</div>
-    <div class="shop-note">بلا كيف، الحرارة داخل المنزل تتجاوز ٤٥° صيفاً. المكيف المتنقل أو المبرد يستهلك طاقة أقل بكثير من الجهاز المركزي.</div>
+    <div class="shop-note">بلا تكييف، الحرارة داخل المنزل تتجاوز ٤٥° صيفاً. المكيف المتنقل أو المبرد يستهلك طاقة أقل بكثير من الجهاز المركزي.</div>
     <div class="shop-grid">
       <a class="shop-item" href="https://astorekw.com/products/ecoflow-wave-3-portable-air-conditioner" target="_blank">
         <div class="shop-icon">🌬️</div>
@@ -1410,6 +1864,413 @@ function filterGov(gov) {
   </div>
 
 </div>
+</div>
+
+
+<div class="section" id="s9">
+  <div class="sec-head">
+    <div class="sec-num">09 · NEWS</div>
+    <div class="sec-title">آخر <em>الأخبار</em></div>
+    <div class="sec-desc">تقارير ومقالات محدّثة حول الوضع في الخليج — مرتبة من الأحدث للأقدم</div>
+  </div>
+
+  <style>
+    .news-item {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-right: 3px solid var(--border2);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 12px;
+      text-decoration: none;
+      display: block;
+      transition: background .12s, border-color .12s;
+    }
+    .news-item:hover { background: var(--bg3); border-color: var(--border2); }
+    .news-item.breaking { border-right-color: var(--red); }
+    .news-item.important { border-right-color: var(--amber); }
+    .news-item.context { border-right-color: var(--blue); }
+
+    .news-meta {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 8px; flex-wrap: wrap;
+    }
+    .news-source {
+      font-family: var(--mono); font-size: 10px;
+      color: var(--text-d); letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .news-date {
+      font-family: var(--mono); font-size: 10px;
+      color: var(--text-d);
+    }
+    .news-tag {
+      font-family: var(--mono); font-size: 9px;
+      padding: 2px 8px; border-radius: 3px; font-weight: 700;
+      letter-spacing: .08em;
+    }
+    .tag-breaking { background: rgba(224,53,53,.15); color: var(--red); border: 1px solid rgba(224,53,53,.3); }
+    .tag-important { background: rgba(240,168,32,.12); color: var(--amber); border: 1px solid rgba(240,168,32,.3); }
+    .tag-context { background: rgba(74,144,232,.12); color: var(--blue); border: 1px solid rgba(74,144,232,.3); }
+
+    .news-title {
+      font-size: 16px; font-weight: 700;
+      color: var(--text-b); line-height: 1.35;
+      margin-bottom: 8px;
+    }
+    .news-summary {
+      font-size: 13px; color: var(--text-d);
+      line-height: 1.65; margin-bottom: 10px;
+    }
+    .news-summary strong { color: var(--text); font-weight: 600; }
+    .news-link {
+      font-family: var(--mono); font-size: 10px;
+      color: var(--amber); letter-spacing: .06em;
+      text-decoration: none;
+    }
+    .news-link:hover { color: var(--text-b); }
+
+    .news-section-label {
+      font-family: var(--mono); font-size: 10px;
+      color: var(--text-d); letter-spacing: .18em;
+      text-transform: uppercase;
+      margin: 24px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+  </style>
+
+  <div class="news-section-label">مارس ٢٠٢٦ — الأحداث الجارية</div>
+
+  <!-- Article 1: Fanack - today -->
+  <a class="news-item breaking" href="https://water.fanack.com/gulf-desalination-water-security-war-risk/" target="_blank">
+    <div class="news-meta">
+      <span class="news-source">Fanack Water</span>
+      <span class="news-date">٢٣ مارس ٢٠٢٦</span>
+      <span class="news-tag tag-breaking">جديد</span>
+    </div>
+    <div class="news-title">في الخليج، الماء أهم من النفط الآن</div>
+    <div class="news-summary">
+      تحليل معمّق يرصد كيف تحوّلت التحلية من بنية تحتية خدمية إلى <strong>سلعة استراتيجية</strong> تفوق النفط أهمية. الكويت وعُمان يحصلان على ~٩٠٪ من مياهم من التحلية. المقال يستعرض الضربات على البحرين وقشم، ودروس حرب الخليج ١٩٩١، ولماذا لا يوجد بديل قصير المدى لهذه البنية التحتية.
+    </div>
+    <span class="news-link">اقرأ المقال ←</span>
+  </a>
+
+  <!-- Article 2: Guardian March 22 -->
+  <a class="news-item breaking" href="https://www.theguardian.com/world/2026/mar/22/iran-says-destroy-middle-east-infrastructure-us-energy-sites" target="_blank">
+    <div class="news-meta">
+      <span class="news-source">The Guardian</span>
+      <span class="news-date">٢٢ مارس ٢٠٢٦</span>
+      <span class="news-tag tag-breaking">تصعيد</span>
+    </div>
+    <div class="news-title">إيران تهدد بتدمير البنية التحتية في الشرق الأوسط</div>
+    <div class="news-summary">
+      إيران أعلنت صراحةً أنها ستستهدف البنية التحتية في المنطقة إذا استمرت أمريكا في ضرب مواقع طاقتها. <strong>هذا التهديد المباشر صدر قبل يوم واحد من تاريخ هذه الخطة</strong> — ويُعدّ التصريح الأوضح حتى الآن بشأن استهداف الخليج.
+    </div>
+    <span class="news-link">اقرأ المقال ←</span>
+  </a>
+
+  <!-- Article 3: Guardian March 11 -->
+  <a class="news-item important" href="https://www.theguardian.com/world/2026/mar/11/severe-water-stress-why-desalination-plants-are-gulf-greatest-weakness" target="_blank">
+    <div class="news-meta">
+      <span class="news-source">The Guardian</span>
+      <span class="news-date">١١ مارس ٢٠٢٦</span>
+      <span class="news-tag tag-important">تحليل</span>
+    </div>
+    <div class="news-title">الإجهاد المائي الشديد — لماذا التحلية هي أكبر نقطة ضعف في الخليج</div>
+    <div class="news-summary">
+      تحليل معمّق حول هشاشة منظومة التحلية الخليجية. المقال يُسلّط الضوء على أن <strong>خريطة التحلية في الخليج تكشف تمركّز المحطات الكبيرة على ساحل قصير</strong> مكشوف أمام إيران مباشرة — مع الكويت في المرتبة الأولى من حيث الهشاشة.
+    </div>
+    <span class="news-link">اقرأ المقال ←</span>
+  </a>
+
+  <!-- Article 4: NYT March 14 -->
+  <a class="news-item important" href="https://www.nytimes.com/interactive/2026/03/14/climate/iran-war-water-supply-desalination.html" target="_blank">
+    <div class="news-meta">
+      <span class="news-source">New York Times</span>
+      <span class="news-date">١٤ مارس ٢٠٢٦</span>
+      <span class="news-tag tag-important">تحقيق</span>
+    </div>
+    <div class="news-title">الحرب في إيران تضع إمدادات المياه في الشرق الأوسط على المحك</div>
+    <div class="news-summary">
+      تحقيق تفاعلي يرصد مواقع محطات التحلية وأثر الحرب عليها. يتضمن تصريحات من الاستخبارات الأمريكية تفيد بأن <strong>دول الخليج قد تخسر غالبية مياه شربها خلال أيام</strong> من ضربة ناجحة، وأزمة وطنية قد تستمر أشهراً.
+    </div>
+    <span class="news-link">اقرأ المقال ←</span>
+  </a>
+
+  <!-- Article 5: CNN March 11 -->
+  <a class="news-item important" href="https://www.cnn.com/2026/03/11/climate/gulf-iran-war-water-desalination" target="_blank">
+    <div class="news-meta">
+      <span class="news-source">CNN</span>
+      <span class="news-date">١١ مارس ٢٠٢٦</span>
+      <span class="news-tag tag-important">تقرير</span>
+    </div>
+    <div class="news-title">سلعة أهم من النفط والغاز في الشرق الأوسط — وهي في خطر</div>
+    <div class="news-summary">
+      تقرير CNN يشرح للجمهور العالمي لماذا الماء وليس النفط هو العصب الحقيقي للخليج. يتناول <strong>ضربة البحرين في ٨ مارس</strong> وتداعياتها، وأسباب كون الكويت وقطر الأكثر عرضة للخطر مقارنة بالسعودية والإمارات.
+    </div>
+    <span class="news-link">اقرأ المقال ←</span>
+  </a>
+
+  <!-- Article 6: AP News -->
+  <a class="news-item important" href="https://apnews.com/article/iran-war-desalination-water-oil-middle-east-12b23f2fa26ed5c4a10f80c4077e61ce" target="_blank">
+    <div class="news-meta">
+      <span class="news-source">AP News</span>
+      <span class="news-date">مارس ٢٠٢٦</span>
+      <span class="news-tag tag-important">تقرير</span>
+    </div>
+    <div class="news-title">النفط بنى الخليج — والماء المحلّى يُبقيه حياً. الحرب قد تهدد كليهما</div>
+    <div class="news-summary">
+      وكالة أسوشيتد برس ترصد الصورة الكاملة: <strong>أكثر من ٤٠٠ محطة تحلية</strong> على ساحل الخليج، تنتج ٤٠٪ من مياه التحلية العالمية. المقال يتناول المخاطر المتشعبة — من الضربات المباشرة إلى الانسكابات النفطية التي يمكنها شل مدخل المياه دون ضرب المحطة مباشرة.
+    </div>
+    <span class="news-link">اقرأ المقال ←</span>
+  </a>
+
+  <div class="news-section-label">مارس ٢٠٢٦ — الأحداث المبكرة</div>
+
+  <!-- Article 7: Al Jazeera March 8 -->
+  <a class="news-item breaking" href="https://www.aljazeera.com/news/2026/3/8/how-targeting-of-desalination-plants-could-disrupt-water-supply-in-the-gulf" target="_blank">
+    <div class="news-meta">
+      <span class="news-source">Al Jazeera</span>
+      <span class="news-date">٨ مارس ٢٠٢٦</span>
+      <span class="news-tag tag-breaking">عاجل</span>
+    </div>
+    <div class="news-title">كيف يمكن لاستهداف محطات التحلية أن يعطّل إمدادات المياه في الخليج</div>
+    <div class="news-summary">
+      تقرير الجزيرة الذي صدر مباشرة بعد <strong>ضربة البحرين في ٨ مارس</strong> — أول ضربة متعمدة موثّقة على محطة تحلية خليجية خلال هذه الحرب. يشمل تصريحات خبراء تُسمّي الكويت والبحرين وقطر كالدول الأكثر هشاشة نظراً لغياب الاحتياطيات الاستراتيجية.
+    </div>
+    <span class="news-link">اقرأ المقال ←</span>
+  </a>
+
+  <div class="news-section-label">سياق وتحليل — خلفية</div>
+
+  <!-- Article 8: CSIS -->
+  <a class="news-item context" href="https://www.csis.org/analysis/petrostates-and-saltwater-kingdoms" target="_blank">
+    <div class="news-meta">
+      <span class="news-source">CSIS</span>
+      <span class="news-date">٢٠٢٦</span>
+      <span class="news-tag tag-context">تحليل أكاديمي</span>
+    </div>
+    <div class="news-title">دول النفط ومماليك المياه المالحة — الخليج بين البترول والتحلية</div>
+    <div class="news-summary">
+      مركز الدراسات الاستراتيجية والدولية يُقدّم أكثر التحليلات شمولاً: <strong>٩٠٪ من مياه الخليج المحلاة تأتي من ٥٦ محطة فقط</strong>. الكويت تملك احتياطياً صفرياً تقريباً مقارنة بـ ٤٥ يوماً للإمارات. وقت الإصلاح: أشهر حتى سنتين.
+    </div>
+    <span class="news-link">اقرأ التحليل ←</span>
+  </a>
+
+  <!-- Article 9: CIA 1983 -->
+  <a class="news-item context" href="https://www.cia.gov/readingroom/docs/CIA-RDP85T00283R000100160006-4.pdf" target="_blank">
+    <div class="news-meta">
+      <span class="news-source">CIA — وثيقة سرية رُفعت عنها السرية</span>
+      <span class="news-date">أكتوبر ١٩٨٣</span>
+      <span class="news-tag tag-context">وثيقة تاريخية</span>
+    </div>
+    <div class="news-title">هشاشة منظومة التحلية في الخليج — قضية أمنية ناشئة</div>
+    <div class="news-summary">
+      تقرير CIA السري الذي رُفعت عنه السرية عام ٢٠١٠ — كتب قبل ٤٢ سنة ولا يزال صحيحاً اليوم. خلاصته: <strong>تعطيل التحلية في دول الخليج "قد يكون له عواقب أشد خطورة من خسارة أي صناعة أو سلعة أخرى."</strong> الكويت والإمارات وقطر مُعرَّضتان بشكل كامل.
+    </div>
+    <span class="news-link">اقرأ الوثيقة ←</span>
+  </a>
+
+  <div style="margin-top:20px;padding:12px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);font-size:12px;color:var(--text-d);line-height:1.7;text-align:center;">
+    هذه الروابط لمقالات خارجية — المحتوى يعكس آراء المصادر وليس هذه الخطة · آخر تحديث: ٢٣ مارس ٢٠٢٦
+  </div>
+
+</div>
+
+<script>
+  function show(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    updateP();
+    document.body.scrollTop = 0;
+    document.documentElement.scrollTop = 0;;
+  }
+  function tog(el) { el.classList.toggle('done'); updateP(); }
+  function updateP() {
+    const all = document.querySelectorAll('.ci');
+    const done = document.querySelectorAll('.ci.done');
+    const pct = all.length ? done.length / all.length * 100 : 0;
+    document.getElementById('pf').style.width = pct + '%';
+    const toAr = n => n.toString().replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+    document.getElementById('pc').textContent = toAr(done.length) + ' / ' + toAr(all.length) + ' بند مكتمل';
+  }
+  function filterGov(gov) {
+    document.querySelectorAll('.gov-block').forEach(b => {
+      b.style.display = (gov === 'all' || b.dataset.gov === gov) ? 'block' : 'none';
+    });
+    document.querySelectorAll('.gf-btn').forEach(btn => {
+      btn.style.background = 'var(--bg3)';
+      btn.style.color = 'var(--text-d)';
+    });
+    event.currentTarget.style.background = 'var(--amber)';
+    event.currentTarget.style.color = 'var(--bg)';
+  }
+  updateP();
+
+  // ── SUPPLY CALCULATOR ──
+  let peopleCount = 4;
+
+  function changePeople(delta) {
+    peopleCount = Math.max(1, Math.min(12, peopleCount + delta));
+    const toAr = n => n.toString().replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+    document.getElementById('people-count').textContent = toAr(peopleCount);
+    updateNeeded();
+    calcSupply();
+  }
+
+  function updateNeeded() {
+    const toAr = n => n.toString().replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+    var rows = [
+      { id: 'water', perPerson: 14, fixed: null },
+      { id: 'food',  perPerson: 14, fixed: null },
+      { id: 'power', perPerson: 0,  fixed: 1 },
+      { id: 'masks', perPerson: 3,  fixed: null },
+      { id: 'meds',  perPerson: 14, fixed: null },
+      { id: 'torch', perPerson: 0,  fixed: 2 },
+      { id: 'radio', perPerson: 0,  fixed: 1 },
+    ];
+    rows.forEach(function(r) {
+      var el = document.getElementById('need-' + r.id);
+      if (!el) return;
+      if (r.fixed !== null) {
+        el.textContent = toAr(r.fixed) + '+';
+      } else {
+        el.textContent = toAr(r.perPerson * peopleCount);
+      }
+    });
+  }
+
+  function calcSupply() {
+    const toAr = n => n.toString().replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+    var items = [
+      { id: 'water', need: function() { return 14 * peopleCount; } },
+      { id: 'food',  need: function() { return 14; } },
+      { id: 'power', need: function() { return 1; } },
+      { id: 'masks', need: function() { return 3 * peopleCount; } },
+      { id: 'meds',  need: function() { return 14; } },
+      { id: 'torch', need: function() { return 2; } },
+      { id: 'radio', need: function() { return 1; } },
+    ];
+    var total = items.length, met = 0, anyInput = false;
+
+    items.forEach(function(item) {
+      var input = document.getElementById('have-' + item.id);
+      var statusEl = document.getElementById('status-' + item.id);
+      if (!input || !statusEl) return;
+      var have = parseInt(input.value) || 0;
+      var needed = item.need();
+      if (have > 0) anyInput = true;
+      if (have >= needed) {
+        statusEl.textContent = '✅'; met++;
+      } else if (have >= needed * 0.5) {
+        statusEl.textContent = '🟡';
+      } else if (have > 0) {
+        statusEl.textContent = '🔴';
+      } else {
+        statusEl.textContent = '—';
+      }
+    });
+
+    var summary = document.getElementById('supply-summary');
+    if (!summary) return;
+    if (!anyInput) { summary.style.display = 'none'; return; }
+    summary.style.display = 'block';
+    var pct = Math.round(met / total * 100);
+    var text = document.getElementById('summary-text');
+    var sub = document.getElementById('summary-sub');
+    if (pct === 100) {
+      summary.style.borderColor = 'var(--green)';
+      text.style.color = 'var(--green)';
+      text.textContent = '✅ تجهيزك ممتاز لأسبوعين';
+      sub.textContent = 'عائلتك جاهزة — راحة البال مضمونة';
+    } else if (pct >= 57) {
+      summary.style.borderColor = 'var(--amber)';
+      text.style.color = 'var(--amber)';
+      text.textContent = '🟡 تجهيزك جيد — بعض النواقص';
+      sub.textContent = toAr(met) + ' من ' + toAr(total) + ' بنود مكتملة — أكمل الباقي';
+    } else {
+      summary.style.borderColor = 'var(--border2)';
+      text.style.color = 'var(--text-d)';
+      text.textContent = '📋 تجهيزك يحتاج مراجعة';
+      sub.textContent = toAr(met) + ' من ' + toAr(total) + ' بنود مكتملة حتى الآن';
+    }
+  }
+
+  // Init calculator on page load
+  window.addEventListener('load', function() { updateNeeded(); });
+
+  // ── END SUPPLY CALCULATOR ──
+  // ── ADD PERSON ──
+  let personCount = 1;
+  function addPerson() {
+    personCount++;
+    var div = document.createElement('div');
+    div.className = 'fp-person';
+    div.id = 'person-' + personCount;
+    var toAr = function(n) { return n.toString().replace(/\d/g, function(d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+    div.innerHTML = '<div class="fp-person-name" style="justify-content:space-between"><span>👤 ' + 'الفرد ' + toAr(personCount) + '</span><button class="fp-remove" onclick="this.closest(\'.fp-person\').remove()">✕ حذف</button></div><div class="fp-two" style="margin-bottom:8px"><div class="fp-field"><label>الاسم</label><input type="text" placeholder="الاسم"></div><div class="fp-field"><label>رقم الهاتف</label><input type="tel" placeholder="رقم الهاتف" dir="ltr"></div></div><div class="fp-field"><label>أمراض مزمنة / أدوية (اذكر الجرعة)</label><textarea rows="2" placeholder="مثال: ضغط — أملوديبين 5mg مرة يومياً"></textarea></div>';
+    document.getElementById('family-members').appendChild(div);
+  }
+
+
+  function toggleShelters() {
+    var el = document.getElementById('shelter-content');
+    var icon = document.getElementById('shelter-toggle-icon');
+    if (el.style.display === 'none') {
+      el.style.display = 'block';
+      icon.textContent = '▲ إخفاء';
+    } else {
+      el.style.display = 'none';
+      icon.textContent = '▼ اضغط للعرض';
+    }
+  }
+
+
+  function toggleAcc(id) {
+    var body = document.getElementById('body-' + id);
+    var arrow = document.getElementById('arr-' + id);
+    var header = body.previousElementSibling;
+    if (body.style.display === 'none') {
+      body.style.display = 'block';
+      arrow.classList.add('open');
+      header.classList.add('open');
+    } else {
+      body.style.display = 'none';
+      arrow.classList.remove('open');
+      header.classList.remove('open');
+    }
+  }
+
+</script>
+<div class="section" id="s10">
+  <div class="sec-head">
+    <div class="sec-num">· NUMBERS</div>
+    <div class="sec-title">أرقام <em>الطوارئ</em></div>
+    <div class="sec-desc">أرقام الطوارئ الرسمية في الكويت</div>
+  </div>
+
+  <!-- EMERGENCY NUMBERS -->
+  <div style="margin-bottom:20px;">
+    <div style="font-size:13px;font-weight:700;color:var(--text-d);letter-spacing:.06em;margin-bottom:12px;text-transform:uppercase;">
+      أرقام طوارئ الكويت <span style="font-family:var(--mono);font-size:9px">KUWAIT EMERGENCY NUMBERS</span>
+    </div>
+    <div class="contacts">
+      <div class="contact-card"><div class="contact-lbl">General Emergency</div><div class="contact-num">١١٢</div><div class="contact-name">الطوارئ العامة</div></div>
+      <div class="contact-card"><div class="contact-lbl">Ambulance</div><div class="contact-num">٧٧٧</div><div class="contact-name">الإسعاف</div></div>
+      <div class="contact-card"><div class="contact-lbl">Fire Department</div><div class="contact-num">٩١١</div><div class="contact-name">الإطفاء</div></div>
+      <div class="contact-card"><div class="contact-lbl">Police</div><div class="contact-num">١١٢</div><div class="contact-name">الشرطة</div></div>
+    </div>
+  </div>
+
+  <div style="margin-top:20px;padding:14px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);font-size:12px;color:var(--text-d);line-height:1.7;text-align:center">
+    هذا الدليل للتوعية المدنية العامة — اتبع دائماً التعليمات الرسمية لسلطات الدفاع المدني الكويتية
+  </div>
+
+</div>
+
 
 </body>
 </html>
