@@ -1,1415 +1,501 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html><html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>جهّز نفسك — الكويت</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg:      #0a0a0f;
-    --bg2:     #111118;
-    --bg3:     #18181f;
-    --border:  #252535;
-    --border2: #353550;
-    --amber:   #f0a820;
-    --amber-d: #7a5010;
-    --red:     #e03535;
-    --red-d:   #6a1515;
-    --green:   #28c878;
-    --green-d: #10603a;
-    --blue:    #4a8fe8;
-    --blue-d:  #1e3a6a;
-    --text:    #dde2f0;
-    --text-d:  #8890b0;
-    --text-b:  #f4f6ff;
-    --mono:    'IBM Plex Mono', monospace;
-    --ar:      'Cairo', sans-serif;
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--bg); color: var(--text);
-    font-family: var(--ar); font-size: 16px;
-    line-height: 1.75; min-height: 100vh; direction: rtl;
-  }
-
-  /* ── THREAT BAR ── */
-  .threat-bar {
-    background: var(--red); padding: 10px 20px;
-    display: flex; align-items: center; gap: 10px;
-    font-size: 13px; font-weight: 700; color: #fff;
-    position: sticky; top: 0; z-index: 200;
-    border-bottom: 2px solid #ff6666;
-  }
-  .pulse {
-    width: 9px; height: 9px; border-radius: 50%;
-    background: #fff; flex-shrink: 0; animation: blink 1s infinite;
-  }
-  @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.3;transform:scale(.8)} }
-  .en-ref {
-    font-family: var(--mono); font-size: 9px;
-    opacity: .65; letter-spacing: .1em; margin-right: auto;
-  }
-  @media(max-width:560px){ .en-ref { display:none; } }
-
-  /* ── HEADER ── */
-  header {
-    padding: 24px 24px 20px;
-    background: linear-gradient(180deg,#0e0e1e 0%, var(--bg) 100%);
-    border-bottom: 1px solid var(--border);
-  }
-  .eyebrow {
-    font-family: var(--mono); font-size: 10px;
-    color: var(--red); letter-spacing: .2em;
-    text-transform: uppercase; margin-bottom: 8px;
-  }
-  header h1 { font-size: 38px; font-weight: 900; color: var(--text-b); line-height: 1.05; margin-bottom: 5px; }
-  header h1 em { color: var(--amber); font-style: normal; }
-  .header-sub { font-size: 14px; color: var(--text-d); margin-bottom: 16px; }
-  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
-  .chip {
-    background: var(--red-d); border: 1px solid var(--red);
-    color: #ffaaaa; font-size: 11px; font-weight: 700; padding: 4px 12px;
-  }
-
-  /* ── STATS ── */
-  .stats { display: grid; grid-template-columns: repeat(3,1fr); border-bottom: 1px solid var(--border); }
-  .stat { padding: 18px 20px; border-left: 1px solid var(--border); }
-  .stat:last-child { border-left: none; }
-  .stat-num { font-size: 48px; font-weight: 900; line-height: 1; color: var(--amber); }
-  .stat-num.r { color: var(--red); }
-  .stat-unit { font-family: var(--mono); font-size: 10px; color: var(--text-d); letter-spacing: .12em; margin-top: 2px; }
-  .stat-unit.r { color: var(--red); opacity: .8; }
-  .stat-label { font-size: 13px; color: var(--text-d); margin-top: 4px; }
-  .stat-label.r { color: var(--red); }
-  @media(max-width:560px){
-    .stats { grid-template-columns: 1fr; }
-    .stat { border-left: none; border-bottom: 1px solid var(--border); }
-  }
-
-  /* ── PROGRESS ── */
-  .progress-wrap {
-    padding: 12px 24px; background: var(--bg2);
-    border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; gap: 14px;
-  }
-  .progress-label { font-size: 13px; color: var(--text-d); white-space: nowrap; }
-  .pbar { flex: 1; height: 4px; background: var(--border); border-radius: 2px; }
-  .pfill { height: 100%; background: var(--green); border-radius: 2px; transition: width .3s; }
-  .pcount { font-family: var(--mono); font-size: 12px; color: var(--green); white-space: nowrap; }
-
-  /* ── NAV ── */
-  .nav {
-    display: flex; overflow-x: auto; background: var(--bg2);
-    border-bottom: 2px solid var(--border); scrollbar-width: none;
-  }
-  .nav::-webkit-scrollbar { display: none; }
-  .nav-btn {
-    padding: 14px 16px; white-space: nowrap;
-    font-family: var(--ar); font-size: 14px; font-weight: 700;
-    color: var(--text-d); background: none; border: none;
-    border-bottom: 3px solid transparent; cursor: pointer;
-    transition: all .15s; direction: rtl;
-  }
-  .nav-btn:hover { color: var(--text); }
-  .nav-btn.active { color: var(--amber); border-bottom-color: var(--amber); }
-
-  /* ── SECTIONS ── */
-  .section { display: none; padding: 24px; animation: fadeIn .2s ease; }
-  .section.active { display: block; }
-  @keyframes fadeIn { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
-
-  /* ── SECTION HEADER ── */
-  .sec-head {
-    display: flex; align-items: flex-start; gap: 14px;
-    margin-bottom: 20px; padding-bottom: 16px;
-    border-bottom: 1px solid var(--border);
-  }
-  .sec-num { font-family: var(--mono); font-size: 28px; color: var(--border2); line-height: 1; flex-shrink: 0; margin-top: 4px; }
-  .sec-title { font-size: 26px; font-weight: 900; color: var(--text-b); line-height: 1.1; }
-  .sec-title em { color: var(--amber); font-style: normal; }
-  .sec-desc { font-size: 14px; color: var(--text-d); margin-top: 4px; }
-
-  /* ── EN TAG ── */
-  .en {
-    display: inline-block; font-family: var(--mono); font-size: 9px;
-    color: var(--text-d); background: var(--bg3); border: 1px solid var(--border2);
-    padding: 1px 6px; margin-right: 6px; vertical-align: middle;
-    cursor: default; position: relative;
-  }
-  .en:hover::after {
-    content: attr(data-en);
-    position: absolute; top: 120%; right: 0;
-    background: #1a1a30; border: 1px solid var(--border2);
-    color: #bbb; font-size: 10px; padding: 5px 9px;
-    white-space: nowrap; z-index: 100; pointer-events: none;
-  }
-
-  /* ── CHECKLIST ── */
-  .checklist { display: flex; flex-direction: column; gap: 10px; }
-  .ci {
-    display: flex; align-items: flex-start; gap: 14px;
-    background: var(--bg2); border: 1px solid var(--border);
-    border-right: 4px solid var(--border);
-    padding: 16px; cursor: pointer;
-    transition: background .12s; user-select: none;
-  }
-  .ci:hover { background: var(--bg3); }
-  .ci.done { opacity: .38; }
-  .ci.done .cbox { background: var(--green); border-color: var(--green); }
-  .ci.done .cbox::after { content:'✓'; color:#fff; font-size:12px; font-weight:900; }
-  .ci.lv-c    { border-right-color: var(--red); }
-  .ci.lv-i    { border-right-color: var(--amber); }
-  .ci.lv-p    { border-right-color: var(--green); }
-  .ci.lv-info { border-right-color: var(--blue); }
-  .cbox {
-    width: 22px; height: 22px; flex-shrink: 0;
-    border: 2px solid var(--border2); margin-top: 3px;
-    display: flex; align-items: center; justify-content: center;
-    transition: all .12s;
-  }
-  .cc { flex: 1; min-width: 0; }
-
-  /* ── BADGE — bigger, Arabic label, icon ── */
-  .badge {
-    display: inline-flex; align-items: center; gap: 5px;
-    font-family: var(--ar); font-size: 12px; font-weight: 700;
-    padding: 3px 10px; margin-bottom: 8px; border: 1px solid;
-  }
-  .badge .ico { font-size: 13px; line-height: 1; }
-  .bc   { background:rgba(224,53,53,.18);  color:#ff8888; border-color:var(--red-d); }
-  .bi   { background:rgba(240,168,32,.15); color:#ffc040; border-color:var(--amber-d); }
-  .bp   { background:rgba(40,200,120,.15); color:#60e0a0; border-color:var(--green-d); }
-  .binfo{ background:rgba(74,143,232,.15); color:#88bbff; border-color:var(--blue-d); }
-
-  /* ── ITEM TEXT ── */
-  .ci-title { font-size: 17px; font-weight: 700; color: var(--text-b); line-height: 1.3; margin-bottom: 6px; }
-  .ci-desc  { font-size: 14px; color: var(--text-d); line-height: 1.65; }
-  .ci-desc strong { color: var(--text); font-weight: 600; }
-  .ci-en {
-    font-family: var(--mono); font-size: 11px; color: var(--border2);
-    margin-top: 7px; letter-spacing:.04em;
-    border-top: 1px solid var(--border); padding-top: 6px;
-  }
-
-  /* ── INTRO STRIP ── */
-  .intro {
-    font-size: 14px; color: var(--text); line-height: 1.7;
-    margin-bottom: 18px; padding: 13px 16px;
-    background: var(--bg2); border-right: 4px solid var(--amber-d);
-  }
-
-  /* ── ALERT ── */
-  .alert {
-    border: 1px solid; padding: 16px 18px; margin-bottom: 20px;
-    display: flex; gap: 13px; align-items: flex-start;
-  }
-  .alert.r { border-color: var(--red);   background: rgba(224,53,53,.08); }
-  .alert.a { border-color: var(--amber); background: rgba(240,168,32,.07); }
-  .alert-icon  { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
-  .alert-title { font-size: 16px; font-weight: 700; color: var(--text-b); margin-bottom: 5px; }
-  .alert-text  { font-size: 14px; color: var(--text); line-height: 1.65; }
-
-  /* ── MATH BOX ── */
-  .mathbox { background: var(--bg3); border: 1px solid var(--border2); padding: 16px 18px; margin: 18px 0; }
-  .mathbox-title { font-family: var(--mono); font-size: 10px; color: var(--amber); letter-spacing:.14em; text-transform:uppercase; margin-bottom: 12px; }
-  .mrow { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 14px; color: var(--text); }
-  .mrow:last-child { border-bottom: none; }
-  .mval { color: var(--amber); font-weight: 700; font-family: var(--mono); }
-
-  /* ── NEVER BOX ── */
-  .never-box { background: rgba(224,53,53,.06); border: 1px solid var(--red-d); padding: 16px 18px; margin-top: 16px; }
-  .never-title { font-size: 15px; font-weight: 700; color: var(--red); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-  .ni { font-size: 14px; color: var(--text-d); padding: 6px 0; border-bottom: 1px solid rgba(224,53,53,.1); padding-right: 20px; position: relative; line-height: 1.5; }
-  .ni::before { content:'✕'; position:absolute; right:0; top:8px; color:var(--red); font-size:11px; font-weight:700; }
-  .ni:last-child { border-bottom: none; }
-
-  /* ── HEAT ── */
-  .heat { background: linear-gradient(135deg,rgba(232,80,20,.14),rgba(232,160,32,.08)); border: 1px solid #7a4010; padding: 16px 18px; margin: 16px 0; }
-  .heat-title { font-size: 16px; font-weight: 700; color: #ffaa50; margin-bottom: 6px; }
-  .heat-text  { font-size: 14px; color: #c09060; line-height: 1.65; }
-
-  /* ── TWO COL ── */
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  @media(max-width:640px){ .two { grid-template-columns:1fr; } }
-
-  /* ── CARD ── */
-  .card { background: var(--bg2); border: 1px solid var(--border); padding: 18px; }
-  .card-en { font-family: var(--mono); font-size: 10px; color: var(--text-d); letter-spacing:.1em; margin-bottom: 8px; }
-  .card-title { font-size: 18px; font-weight: 700; color: var(--text-b); margin-bottom: 8px; }
-  .card-text { font-size: 14px; color: var(--text-d); line-height: 1.7; }
-  .card-tag { font-family: var(--mono); font-size: 11px; margin-top: 10px; }
-  .card-tag.r { color: var(--red); }
-
-  /* ── SURVIVAL TABLE ── */
-  .s-row { display:flex; justify-content:space-between; align-items:center; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
-  .s-row:last-child { border-bottom:none; }
-  .s-time { font-family:var(--mono); font-size:15px; font-weight:700; color:var(--amber); }
-  .s-time.r { color:var(--red); }
-
-  /* ── CONTACTS ── */
-  .contacts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
-  @media(max-width:480px){ .contacts { grid-template-columns:1fr; } }
-  .contact-card { background: var(--bg3); border: 1px solid var(--border); padding: 16px; }
-  .contact-lbl  { font-family: var(--mono); font-size: 10px; color: var(--text-d); letter-spacing:.12em; text-transform:uppercase; margin-bottom:4px; }
-  .contact-num  { font-size: 42px; font-weight: 900; color: var(--red); line-height: 1; }
-  .contact-name { font-size: 15px; color: var(--text); margin-top: 3px; font-weight: 600; }
-
-  /* ── FAMILY PLAN ── */
-  .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  @media(max-width:480px){ .fgrid { grid-template-columns:1fr; } }
-  .ffield { background: var(--bg3); border: 1px solid var(--border2); padding: 14px 16px; }
-  .ffield label { display:block; font-family:var(--mono); font-size:9px; color:var(--text-d); letter-spacing:.12em; text-transform:uppercase; margin-bottom:8px; }
-  .ffield input { width:100%; background:transparent; border:none; border-bottom:1px solid var(--border2); color:var(--amber); font-family:var(--ar); font-size:15px; padding:5px 0; outline:none; direction:rtl; }
-  .ffield input::placeholder { color: var(--border2); }
-
-  /* ── PRIORITY ORDER ── */
-  .porder { background: var(--bg3); border: 1px solid var(--border2); padding: 18px; margin-top: 18px; }
-  .porder-title { font-size: 16px; font-weight: 700; color: var(--green); margin-bottom: 12px; }
-  .pitem { font-size: 15px; color: var(--text); padding: 7px 0; border-bottom: 1px solid var(--border); line-height: 1.5; }
-  .pitem:last-child { border-bottom:none; color: var(--text-d); font-size:14px; }
-  .pnum { color: var(--amber); font-weight: 700; margin-left: 8px; }
-
-  ::-webkit-scrollbar { width:5px; height:5px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: var(--border2); }
-  @media(max-width:600px){ header { padding:16px; } header h1 { font-size:28px; } .section { padding:16px; } }
-  @media print { .threat-bar,.nav,.progress-wrap{display:none;} .section{display:block!important;page-break-inside:avoid;} body{background:#fff;color:#111;} }
+:root {
+  --bg:       #111116;
+  --bg2:      #18181f;
+  --bg3:      #1f1f28;
+  --border:   #2a2a38;
+  --border2:  #3a3a55;
+  --amber:    #f0a820;
+  --amber-d:  #7a5010;
+  --red:      #e03535;
+  --red-d:    #6a1515;
+  --green:    #26c070;
+  --green-d:  #0e5030;
+  --blue:     #4a90e8;
+  --blue-d:   #1e3a6a;
+  --text:     #d8ddf0;
+  --text-d:   #7880a8;
+  --text-b:   #f0f2ff;
+  --mono:     'IBM Plex Mono', monospace;
+  --ar:       'Cairo', sans-serif;
+  --radius:   6px;
+}*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+background: var(–bg);
+color: var(–text);
+font-family: var(–ar);
+font-size: 16px;
+line-height: 1.7;
+direction: rtl;
+}
+/* ── TOP BAR ── */
+.threat-bar {
+background: var(–bg2);
+border-bottom: 1px solid var(–border);
+padding: 9px 20px;
+display: flex; align-items: center; gap: 10px;
+font-size: 13px; font-weight: 600; color: var(–text-d);
+position: sticky; top: 0; z-index: 200;
+}
+.pulse {
+width: 7px; height: 7px; border-radius: 50%;
+background: var(–green); flex-shrink: 0;
+animation: blink 2s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.4} }
+.en-ref { font-family:var(–mono); font-size:9px; opacity:.4; letter-spacing:.1em; margin-right:auto; }
+@media(max-width:560px){ .en-ref { display:none; } }
+/* ── KEY FACTS BAR ── */
+.key-facts {
+display: flex; align-items: center;
+background: var(–bg2);
+border-bottom: 1px solid var(–border);
+padding: 0;
+overflow-x: auto; scrollbar-width: none;
+}
+.key-facts::-webkit-scrollbar { display:none; }
+.kf-item {
+display: flex; flex-direction: column;
+padding: 14px 20px; flex: 1; min-width: 0;
+text-align: center;
+}
+.kf-divider {
+width: 1px; height: 40px;
+background: var(–border); flex-shrink: 0;
+}
+.kf-num {
+font-size: 18px; font-weight: 900;
+color: var(–amber); line-height: 1.2;
+margin-bottom: 3px; white-space: nowrap;
+}
+.kf-num.kf-red { color: var(–red); }
+.kf-why {
+font-family: var(–mono); font-size: 9px;
+color: var(–text-d); letter-spacing: .12em;
+text-transform: uppercase; margin-bottom: 3px;
+}
+.kf-label {
+font-size: 11px; color: var(–text-d);
+line-height: 1.3; white-space: nowrap;
+}
+/* ── HEADER ── */
+header {
+padding: 16px 20px;
+background: var(–bg);
+border-bottom: 1px solid var(–border);
+}
+.eyebrow {
+font-family: var(–mono); font-size: 10px;
+color: var(–text-d); letter-spacing: .18em;
+text-transform: uppercase; margin-bottom: 10px;
+}
+header h1 {
+font-size: 32px; font-weight: 900;
+color: var(–text-b); line-height: 1.1; margin-bottom: 0;
+}
+header h1 em { color: var(–amber); font-style: normal; }
+.header-sub { font-size: 14px; color: var(–text-d); margin-bottom: 16px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+background: var(–bg3); border: 1px solid var(–border2);
+color: var(–text-d); font-size: 11px; font-weight: 600;
+padding: 4px 12px; border-radius: 3px;
+white-space: nowrap;
+}
+/* ── STATS ── */
+.stats {
+display: grid; grid-template-columns: repeat(3,1fr);
+border-bottom: 1px solid var(–border);
+background: var(–bg2);
+}
+.stat { padding: 14px 18px; border-left: 1px solid var(–border); }
+.stat:last-child { border-left: none; }
+.stat-num { font-size: 36px; font-weight: 900; line-height: 1; color: var(–amber); margin-bottom: 3px; }
+.stat-num.r { color: var(–red); }
+.stat-unit { font-family: var(–ar); font-size: 11px; color: var(–text-d); margin-bottom: 3px; }
+.stat-unit.r { color: var(–red); opacity: .8; }
+.stat-label { font-size: 12px; color: var(–text-d); line-height: 1.5; }
+.stat-label.r { color: var(–red); }
+@media(max-width:560px){
+.stats { grid-template-columns: repeat(3,1fr); }
+.stat { padding: 12px 10px; }
+.stat-num { font-size: 28px; }
+.stat-label { font-size: 10px; }
+.stat-unit { font-size: 10px; }
+}
+/* ── PROGRESS ── */
+.progress-wrap {
+padding: 8px 20px; background: var(–bg2);
+border-bottom: 1px solid var(–border);
+display: flex; align-items: center; gap: 12px;
+}
+.progress-label { font-size: 12px; color: var(–text-d); white-space: nowrap; }
+.pbar { flex:1; height: 3px; background: var(–border); border-radius: 2px; }
+.pfill { height:100%; background:var(–green); border-radius:2px; transition:width .3s; }
+.pcount { font-family:var(–mono); font-size:11px; color:var(–green); white-space:nowrap; }
+/* ── NAV ── */
+.nav {
+display: flex; overflow-x: auto;
+background: var(–bg2);
+border-bottom: 1px solid var(–border);
+scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display:none; }
+.nav-btn {
+padding: 14px 18px; white-space: nowrap;
+font-family: var(–ar); font-size: 13px; font-weight: 700;
+color: var(–text-d); background: none; border: none;
+border-bottom: 3px solid transparent;
+cursor: pointer; transition: color .15s, border-color .15s;
+direction: rtl;
+}
+.nav-btn:hover { color: var(–text); }
+.nav-btn.active { color: var(–amber); border-bottom-color: var(–amber); }
+/* ── SECTIONS ── */
+.section {
+display: none;
+padding: 28px 24px;
+max-width: 780px;
+margin: 0 auto;
+animation: fadeIn .2s ease;
+}
+.section.active { display: block; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:translateY(0)} }
+/* ── SECTION HEADER ── */
+.sec-head {
+margin-bottom: 24px;
+padding-bottom: 16px;
+border-bottom: 2px solid var(–border);
+}
+.sec-num {
+font-family: var(–mono); font-size: 11px;
+color: var(–text-d); letter-spacing:.2em;
+text-transform: uppercase; margin-bottom: 8px;
+}
+.sec-title {
+font-size: 26px; font-weight: 900;
+color: var(–text-b); line-height: 1.2;
+margin-bottom: 5px;
+}
+.sec-title em { color: var(–amber); font-style: normal; }
+.sec-desc { font-size: 14px; color: var(–text-d); }
+/* ── EN TAG ── */
+.en {
+display: inline-block; font-family: var(–mono); font-size: 9px;
+color: var(–text-d); background: var(–bg3); border: 1px solid var(–border2);
+padding: 1px 6px; margin-right: 8px; vertical-align: middle;
+cursor: default; position: relative; border-radius: 2px;
+}
+.en:hover::after {
+content: attr(data-en);
+position: absolute; top: 120%; right: 0;
+background: var(–bg3); border: 1px solid var(–border2);
+color: var(–text-d); font-size: 10px; padding: 5px 9px;
+white-space: nowrap; z-index: 100; pointer-events: none;
+}
+/* ── INTRO STRIP ── */
+.intro {
+font-size: 14px; color: var(–text); line-height: 1.7;
+margin-bottom: 20px; padding: 14px 16px;
+background: var(–bg2); border-right: 3px solid var(–amber);
+border-radius: 0 var(–radius) var(–radius) 0;
+}
+/* ── CHECKLIST ── */
+.checklist { display: flex; flex-direction: column; gap: 8px; }
+.ci {
+display: flex; align-items: flex-start; gap: 14px;
+background: var(–bg2);
+border: 1px solid var(–border);
+border-right: 3px solid var(–border);
+padding: 16px; cursor: pointer;
+border-radius: var(–radius);
+transition: background .12s, border-color .12s;
+user-select: none;
+}
+.ci:hover { background: var(–bg3); border-color: var(–border2); }
+.ci.done { opacity: .35; }
+.ci.done .cbox { background: var(–green); border-color: var(–green); }
+.ci.done .cbox::after { content:‘✓’; color:#fff; font-size:12px; font-weight:900; }
+.ci.lv-c    { border-right-color: var(–red); }
+.ci.lv-i    { border-right-color: var(–amber); }
+.ci.lv-p    { border-right-color: var(–green); }
+.ci.lv-info { border-right-color: var(–blue); }
+.cbox {
+width: 22px; height: 22px; flex-shrink: 0;
+border: 2px solid var(–border2); border-radius: 4px;
+margin-top: 2px;
+display: flex; align-items: center; justify-content: center;
+transition: all .12s;
+}
+.cc { flex:1; min-width:0; }
+/* ── BADGE ── */
+.badge {
+display: inline-flex; align-items: center; gap: 5px;
+font-family: var(–ar); font-size: 11px; font-weight: 700;
+padding: 3px 10px; margin-bottom: 8px; border: 1px solid;
+border-radius: 3px;
+}
+.badge .ico { font-size: 12px; }
+.bc   { background:rgba(224,53,53,.15); color:#ff8080; border-color:rgba(224,53,53,.3); }
+.bi   { background:rgba(240,168,32,.12); color:#ffc040; border-color:rgba(240,168,32,.3); }
+.bp   { background:rgba(38,192,112,.12); color:#50e090; border-color:rgba(38,192,112,.3); }
+.binfo{ background:rgba(74,144,232,.12); color:#80b8ff; border-color:rgba(74,144,232,.3); }
+/* ── ITEM TEXT ── */
+.ci-title {
+font-size: 16px; font-weight: 700;
+color: var(–text-b); line-height: 1.35; margin-bottom: 5px;
+}
+.ci-desc {
+font-size: 14px; color: var(–text-d); line-height: 1.65;
+}
+.ci-desc strong { color: var(–text); font-weight: 600; }
+.ci-en {
+font-family: var(–mono); font-size: 10px; color: var(–border2);
+margin-top: 8px; letter-spacing:.04em;
+border-top: 1px solid var(–border); padding-top: 6px;
+}
+/* ── ALERT ── */
+.alert {
+border: 1px solid; padding: 16px 18px; margin-bottom: 20px;
+display: flex; gap: 14px; align-items: flex-start;
+border-radius: var(–radius);
+}
+.alert.r { border-color: rgba(224,53,53,.4); background: rgba(224,53,53,.07); }
+.alert.a { border-color: rgba(240,168,32,.4); background: rgba(240,168,32,.06); }
+.alert-icon { font-size: 20px; flex-shrink:0; margin-top:1px; }
+.alert-title { font-size:15px; font-weight:700; color:var(–text-b); margin-bottom:5px; }
+.alert-text { font-size:14px; color:var(–text); line-height:1.65; }
+/* ── MATH BOX ── */
+.mathbox {
+background: var(–bg2); border: 1px solid var(–border);
+padding: 16px 18px; margin: 20px 0; border-radius: var(–radius);
+}
+.mathbox-title {
+font-family:var(–mono); font-size:10px; color:var(–amber);
+letter-spacing:.14em; text-transform:uppercase; margin-bottom:12px;
+}
+.mrow {
+display:flex; justify-content:space-between;
+padding: 8px 0; border-bottom: 1px solid var(–border);
+font-size:14px; color:var(–text);
+}
+.mrow:last-child { border-bottom:none; }
+.mval { color:var(–amber); font-weight:700; font-family:var(–mono); }
+/* ── NEVER BOX ── */
+.never-box {
+background: rgba(224,53,53,.05);
+border: 1px solid rgba(224,53,53,.25);
+padding: 16px 18px; margin-top: 20px;
+border-radius: var(–radius);
+}
+.never-title {
+font-size:15px; font-weight:700; color:var(–red);
+margin-bottom:12px; display:flex; align-items:center; gap:8px;
+}
+.ni {
+font-size:14px; color:var(–text-d); padding:7px 0;
+border-bottom:1px solid rgba(224,53,53,.1);
+padding-right:20px; position:relative; line-height:1.5;
+}
+.ni::before {
+content:‘✕’; position:absolute; right:0; top:9px;
+color:var(–red); font-size:11px; font-weight:700;
+}
+.ni:last-child { border-bottom:none; }
+/* ── HEAT ── */
+.heat {
+background: rgba(200,80,20,.08);
+border: 1px solid rgba(200,80,20,.3);
+padding: 16px 18px; margin: 0 0 20px;
+border-radius: var(–radius);
+}
+.heat-title { font-size:15px; font-weight:700; color:#ffaa50; margin-bottom:6px; }
+.heat-text { font-size:14px; color:#b07840; line-height:1.65; }
+/* ── TWO COL ── */
+.two { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+@media(max-width:580px){ .two { grid-template-columns:1fr; } }
+/* ── CARD ── */
+.card {
+background: var(–bg2); border: 1px solid var(–border);
+padding: 18px; border-radius: var(–radius);
+}
+.card-en { font-family:var(–mono); font-size:9px; color:var(–text-d); letter-spacing:.12em; text-transform:uppercase; margin-bottom:8px; }
+.card-title { font-size:17px; font-weight:700; color:var(–text-b); margin-bottom:8px; }
+.card-text { font-size:14px; color:var(–text-d); line-height:1.7; }
+.card-tag { font-family:var(–mono); font-size:10px; margin-top:10px; }
+.card-tag.r { color:var(–red); }
+/* ── SURVIVAL TABLE ── */
+.s-row {
+display:flex; justify-content:space-between; align-items:center;
+padding:9px 0; border-bottom:1px solid var(–border); font-size:14px;
+}
+.s-row:last-child { border-bottom:none; }
+.s-time { font-family:var(–mono); font-size:14px; font-weight:700; color:var(–amber); }
+.s-time.r { color:var(–red); }
+/* ── CONTACTS ── */
+.contacts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:20px; }
+@media(max-width:480px){ .contacts { grid-template-columns:1fr; } }
+.contact-card {
+background:var(–bg2); border:1px solid var(–border);
+padding:16px; border-radius:var(–radius);
+}
+.contact-lbl { font-family:var(–mono); font-size:9px; color:var(–text-d); letter-spacing:.12em; text-transform:uppercase; margin-bottom:4px; }
+.contact-num { font-size:40px; font-weight:900; color:var(–amber); line-height:1; }
+.contact-name { font-size:15px; color:var(–text); margin-top:3px; font-weight:600; }
+/* ── FAMILY PLAN ── */
+.fgrid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+@media(max-width:480px){ .fgrid { grid-template-columns:1fr; } }
+.ffield {
+background:var(–bg2); border:1px solid var(–border2);
+padding:14px 16px; border-radius:var(–radius);
+}
+.ffield label {
+display:block; font-family:var(–mono); font-size:9px;
+color:var(–text-d); letter-spacing:.12em; text-transform:uppercase; margin-bottom:8px;
+}
+.ffield input {
+width:100%; background:transparent; border:none;
+border-bottom:1px solid var(–border2); color:var(–amber);
+font-family:var(–ar); font-size:15px; padding:5px 0; outline:none; direction:rtl;
+}
+.ffield input::placeholder { color:var(–border2); }
+/* ── PRIORITY ORDER ── */
+.porder {
+background:var(–bg2); border:1px solid var(–border);
+padding:18px; margin-top:18px; border-radius:var(–radius);
+}
+.porder-title { font-size:15px; font-weight:700; color:var(–green); margin-bottom:12px; }
+.pitem {
+font-size:15px; color:var(–text); padding:8px 0;
+border-bottom:1px solid var(–border); line-height:1.5;
+}
+.pitem:last-child { border-bottom:none; color:var(–text-d); font-size:14px; }
+.pnum { color:var(–amber); font-weight:700; margin-left:8px; }
+/* ── SHOP STYLES ── */
+.shop-cat { margin-bottom:28px; }
+.shop-cat-title {
+font-family:var(–mono); font-size:10px; color:var(–amber);
+letter-spacing:.18em; text-transform:uppercase;
+margin-bottom:12px; padding-bottom:10px;
+border-bottom:1px solid var(–border);
+}
+.shop-grid { display:flex; flex-direction:column; gap:8px; }
+.shop-note {
+font-size:13px; color:var(–text-d); line-height:1.6;
+padding:10px 14px; background:var(–bg2);
+border-right:3px solid var(–amber-d);
+margin-bottom:12px; border-radius:0 var(–radius) var(–radius) 0;
+}
+.shop-item {
+display:flex; align-items:center; gap:14px;
+background:var(–bg2); border:1px solid var(–border);
+padding:14px 16px; text-decoration:none;
+border-radius:var(–radius);
+transition:background .12s, border-color .12s;
+}
+.shop-item:hover { background:var(–bg3); border-color:var(–border2); }
+.shop-icon { font-size:20px; flex-shrink:0; }
+.shop-info { flex:1; }
+.shop-name { font-size:14px; font-weight:700; color:var(–text-b); margin-bottom:2px; }
+.shop-store { font-size:12px; color:var(–text-d); }
+.shop-arrow { font-size:16px; color:var(–amber); flex-shrink:0; }
+/* ── SHELTER ── */
+.shelter-row {
+display:flex; align-items:center; gap:10px;
+padding:8px 12px;
+background:var(–bg2); border:1px solid var(–border);
+border-radius:var(–radius);
+font-size:14px; color:var(–text);
+direction:ltr; text-align:left; margin-bottom:4px;
+}
+.shelter-row span { font-size:11px; color:var(–text-d); flex-shrink:0; }
+.shelter-row a { margin-right:auto; font-size:16px; text-decoration:none; }
+.shelter-row:hover { background:var(–bg3); }
+/* ── GOV FILTER BUTTONS ── */
+.gf-btn {
+padding:7px 16px; background:var(–bg3); border:1px solid var(–border2);
+color:var(–text-d); font-family:var(–ar); font-size:13px; font-weight:700;
+cursor:pointer; border-radius:3px; transition:all .15s;
+}
+.gf-btn:hover { color:var(–text); border-color:var(–amber); }
+::-webkit-scrollbar { width:5px; height:5px; }
+::-webkit-scrollbar-track { background:var(–bg); }
+::-webkit-scrollbar-thumb { background:var(–border2); border-radius:3px; }
+@media(max-width:600px){
+header { padding:18px 16px; }
+header h1 { font-size:28px; }
+.section { padding:18px 16px; }
+.nav-btn { padding:12px 14px; font-size:12px; }
+}
+@media print {
+.threat-bar,.nav,.progress-wrap { display:none; }
+.section { display:block!important; page-break-inside:avoid; max-width:100%; }
+body { background:#fff; color:#111; }
+}
 </style>
 </head>
-<body>
-
-<div class="threat-bar">
+<body><div class="threat-bar">
   <div class="pulse"></div>
-  <span>خطة الطوارئ — الكويت · تحديث مارس ٢٠٢٦</span>
-  <span class="en-ref">IRAN THREATENS TO DESTROY MIDDLE EAST INFRASTRUCTURE · THE GUARDIAN · 22 MAR 2026</span>
-</div>
-
-<header>
-  <div class="eyebrow">// بروتوكول الطوارئ — سيناريو محدد</div>
+  <span>خطة التجهيز المنزلي — الكويت</span>
+  <span class="en-ref">KUWAIT HOME PREPAREDNESS GUIDE · 2026</span>
+</div><header>
+  <div class="eyebrow">دليل التجهيز المنزلي — الكويت</div>
   <h1>جهّز <em>نفسك</em></h1>
-  <div class="header-sub">دليل التجهيز المنزلي — خطة الطوارئ</div>
+  <div class="header-sub">خطوات بسيطة تستغرق يوماً واحداً — تجهيز منزلي للطوارئ</div>
   <div class="chips">
-    <div class="chip">🎯 محطة الزور الشمالية — كهرباء</div>
-    <div class="chip">🎯 مجمع الزور الجنوبي — تحلية</div>
-
+    <span class="chip">📋 ٣٠ بند للتجهيز</span>
+    <span class="chip">🗺️ مراكز الإيواء</span>
+    <span class="chip">🛒 مصادر التجهيز</span>
+    <span class="chip">📰 آخر الأخبار</span>
   </div>
-</header>
-
-<div class="stats">
-  <div class="stat">
-    <div class="stat-num">١٤</div>
-    <div class="stat-unit">DAYS · أيام</div>
-    <div class="stat-label">المخزون المستهدف من الماء والطعام — كافٍ لأسبوعين</div>
+</header><div class="key-facts">
+  <div class="kf-item">
+    <div class="kf-why">استهدف</div>
+    <span class="kf-num">١٤ يوم</span>
+    <span class="kf-label">مخزون ماء وطعام في المنزل</span>
   </div>
-  <div class="stat">
-    <div class="stat-num r">٧٢</div>
-    <div class="stat-unit r">HOURS · ساعة</div>
-    <div class="stat-label r">يبدأ بعدها نقص الماء — لهذا المخزون المسبق ضروري</div>
+  <div class="kf-divider"></div>
+  <div class="kf-item">
+    <div class="kf-why">احتفظ بـ</div>
+    <span class="kf-num">٥٠٪+</span>
+    <span class="kf-label">وقود في خزان سيارتك دائماً</span>
   </div>
-  <div class="stat">
-    <div class="stat-num">٥٠٪</div>
-    <div class="stat-unit">FUEL MINIMUM · وقود</div>
-    <div class="stat-label">لا تدع خزان سيارتك ينزل عن النصف أبداً</div>
+  <div class="kf-divider"></div>
+  <div class="kf-item">
+    <div class="kf-why">جهّز</div>
+    <span class="kf-num">٣٠ بند</span>
+    <span class="kf-label">قائمة تجهيز منزلية كاملة</span>
   </div>
-</div>
-
-<div class="progress-wrap">
+</div><div class="progress-wrap">
   <div class="progress-label">تقدم القائمة</div>
   <div class="pbar"><div class="pfill" id="pf" style="width:0%"></div></div>
   <div class="pcount" id="pc">٠ / ٠ بند مكتمل</div>
-</div>
-
-<div class="nav">
+</div><div class="nav">
   <button class="nav-btn active" onclick="show('s0',this)">٠٠ · التهديد</button>
   <button class="nav-btn" onclick="show('s1',this)">٠١ · التجهيز</button>
   <button class="nav-btn" onclick="show('s2',this)">٠٢ · أثناء الضربة</button>
   <button class="nav-btn" onclick="show('s3',this)">٠٣ · أزمة المياه</button>
   <button class="nav-btn" onclick="show('s4',this)">٠٤ · انقطاع الكهرباء</button>
   <button class="nav-btn" onclick="show('s5',this)">٠٥ · الإخلاء</button>
-  <button class="nav-btn" onclick="show('s6',this)">٠٦ · الأرقام والخطة</button>
-  <button class="nav-btn" onclick="show('s7',this)">٠٧ · مراكز الإيواء</button>
-  <button class="nav-btn" onclick="show('s8',this)">٠٨ · مصادر التجهيز</button>
-</div>
-
-<!-- S0 -->
-<div class="section active" id="s0">
-
-  <!-- SINGLE BIG MESSAGE -->
-  <div style="padding:28px 24px 24px;text-align:center;border-bottom:1px solid var(--border);margin-bottom:24px;">
-    <div style="font-family:var(--mono);font-size:10px;color:var(--red);letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px;">⚠ تهديد نشط — الحرب جارية الآن</div>
+  <button class="nav-btn" onclick="show('s6',this)">٠٦ · الخطة العائلية</button>
+  <button class="nav-btn" onclick="show('s8',this)">٠٧ · مصادر التجهيز</button>
+  <button class="nav-btn" onclick="show('s9',this)">٠٨ · آخر الأخبار</button>
+  <button class="nav-btn" onclick="show('s10',this)">أرقام الطوارئ</button>
+</div><div class="section active" id="s0"><!-- SINGLE BIG MESSAGE --><div style="padding:28px 24px 24px;text-align:center;border-bottom:1px solid var(--border);margin-bottom:24px;">
+    <div style="font-family:var(--mono);font-size:10px;color:var(--red);letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px;">دليل التجهيز المنزلي</div>
     <div style="font-size:28px;font-weight:900;color:var(--text-b);line-height:1.35;margin-bottom:12px;">
       الكويت تعيش على<br><em style="color:var(--amber);">٩٠٪ ماء محلّى</em><br>
-      <span style="font-size:20px;color:var(--text-d);">بلا احتياطي كافٍ</span>
+      <span style="font-size:20px;color:var(--text-d);"></span>
     </div>
     <div style="font-size:15px;color:var(--text-d);max-width:420px;margin:0 auto;line-height:1.7;">
       إذا ضُرب الزور — تحلية أو كهرباء — سيبدأ نقص الماء خلال
-      <strong style="color:var(--red);">٧٢ ساعة.</strong>
-      لا يوجد وقت للتسوق بعد الضربة.
+      ٧٢ ساعة.
+      هذه الخطة تساعدك على التجهيز المسبق البسيط.
     </div>
-  </div>
-
-  <!-- WHY ACT NOW — 3 simple facts -->
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--border);margin-bottom:24px;">
-
-    <div style="padding:20px 16px;text-align:center;border-left:1px solid var(--border);">
-      <div style="font-size:36px;font-weight:900;color:var(--red);line-height:1;margin-bottom:6px;">٧٢</div>
-      <div style="font-family:var(--mono);font-size:9px;color:var(--text-d);letter-spacing:.1em;margin-bottom:6px;">HOURS</div>
-      <div style="font-size:13px;color:var(--text-d);line-height:1.5;">ساعة حتى يبدأ نقص الماء الحرج بعد ضرب التحلية</div>
-    </div>
-
-    <div style="padding:20px 16px;text-align:center;border-left:1px solid var(--border);">
-      <div style="font-size:36px;font-weight:900;color:var(--red);line-height:1;margin-bottom:6px;">٩٠٪</div>
-      <div style="font-family:var(--mono);font-size:9px;color:var(--text-d);letter-spacing:.1em;margin-bottom:6px;">DESALINATED</div>
-      <div style="font-size:13px;color:var(--text-d);line-height:1.5;">من مياه شرب الكويت تأتي من التحلية — لا أنهار ولا آبار بديلة</div>
-    </div>
-
-    <div style="padding:20px 16px;text-align:center;">
-      <div style="font-size:36px;font-weight:900;color:var(--amber);line-height:1;margin-bottom:6px;">٤٥°</div>
-      <div style="font-family:var(--mono);font-size:9px;color:var(--text-d);letter-spacing:.1em;margin-bottom:6px;">INDOOR HEAT</div>
-      <div style="font-size:13px;color:var(--text-d);line-height:1.5;">داخل المنزل بلا كيف صيفاً — خطر حقيقي على الأطفال والكبار</div>
-    </div>
-
-  </div>
-
-  <!-- THE 2 TARGETS — brief -->
-  <div style="margin-bottom:24px;">
-    <div style="font-family:var(--mono);font-size:10px;color:var(--text-d);letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px;">الهدفان المسمّيان في الكويت</div>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-
-      <div style="display:flex;align-items:center;gap:14px;background:var(--bg2);border:1px solid var(--border);border-right:4px solid var(--red);padding:14px 16px;">
-        <div style="font-size:24px;flex-shrink:0;">⚡</div>
-        <div>
-          <div style="font-size:16px;font-weight:700;color:var(--text-b);">محطة الزور الشمالية — كهرباء</div>
-          <div style="font-size:13px;color:var(--text-d);margin-top:2px;">قطع الكهرباء يؤثر على ضخ المياه أيضاً. لهذا الشحن المسبق مهم.</div>
-        </div>
-      </div>
-
-      <div style="display:flex;align-items:center;gap:14px;background:var(--bg2);border:1px solid var(--border);border-right:4px solid var(--red);padding:14px 16px;">
-        <div style="font-size:24px;flex-shrink:0;">💧</div>
-        <div>
-          <div style="font-size:16px;font-weight:700;color:var(--text-b);">مجمع الزور الجنوبي — تحلية</div>
-          <div style="font-size:13px;color:var(--text-d);margin-top:2px;">٩٠٪ من مياه الكويت تأتي من هنا. المخزون المسبق يعطيك الوقت الكافي.</div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- WHAT THIS MEANS FOR YOU -->
-  <div style="background:rgba(240,168,32,.06);border:1px solid var(--amber-d);padding:18px 20px;margin-bottom:24px;">
-    <div style="font-size:15px;font-weight:700;color:var(--amber);margin-bottom:12px;">ما الذي تحتاج تفعله؟</div>
-    <div style="display:flex;flex-direction:column;gap:10px;">
-      <div style="display:flex;gap:10px;align-items:flex-start;">
-        <span style="color:var(--amber);font-weight:700;flex-shrink:0;">→</span>
-        <span style="font-size:14px;color:var(--text);">بمجرد وقوع الضربة، محطات الوقود والمحلات والصيدليات تُغلق خلال ساعات</span>
-      </div>
-      <div style="display:flex;gap:10px;align-items:flex-start;">
-        <span style="color:var(--amber);font-weight:700;flex-shrink:0;">→</span>
-        <span style="font-size:14px;color:var(--text);">ماء الشبكة قد يكون ملوثاً حتى لو استمر الضخ — لا تشربه بدون تصريح رسمي</span>
-      </div>
-      <div style="display:flex;gap:10px;align-items:flex-start;">
-        <span style="color:var(--amber);font-weight:700;flex-shrink:0;">→</span>
-        <span style="font-size:14px;color:var(--text);">الحرارة بلا كيف خطر حقيقي — الأطفال والكبار في خطر خلال ساعات</span>
-      </div>
-      <div style="display:flex;gap:10px;align-items:flex-start;">
-        <span style="color:var(--red);font-weight:700;flex-shrink:0;">→</span>
-        <span style="font-size:14px;color:var(--text-b);font-weight:600;">كل ما في هذه الخطة ممكن تنجزه خلال يوم واحد — ابدأ الحين</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- CTA -->
-  <button onclick="show('s1', document.querySelectorAll('.nav-btn')[1])"
-    style="background:var(--red);color:#fff;border:none;padding:16px;font-family:var(--ar);font-size:18px;font-weight:900;cursor:pointer;width:100%;letter-spacing:.02em;">
-    ← ابدأ قائمة التجهيز ←
-  </button>
-
-</div>
-
-<!-- S1 -->
-<div class="section" id="s1">
-  <div class="sec-head">
-    <div class="sec-num">01</div>
-    <div>
-      <div class="sec-title">تصرّف <em>الحين</em> <span class="en" data-en="Act NOW — Before Any Incident">EN</span></div>
-      <div class="sec-desc">خطوات بسيطة تستغرق يوماً واحداً</div>
-    </div>
-  </div>
-  <div class="intro">⚡ هذه الخطوات كلها تستغرق يوماً واحداً. أنجزها الآن وانتهى الموضوع.</div>
-  <div class="checklist">
-
-    <div class="ci lv-c" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bc"><span class="ico">🔴</span> عاجل جداً</div>
-        <div class="ci-title">خزّن الماء الآن — الأولوية القصوى</div>
-        <div class="ci-desc">اشترِ أكبر قدر ممكن من الجالونات فوراً. <strong>الهدف: ١٤ يوماً. الحد الأدنى: ٤٠ جالون لعائلة ٤ أفراد.</strong> ابدأ بملء كل وعاء متاح الآن.</div>
-        <div class="ci-en">Store water NOW — target 14 days, min 40 gallons for family of 4</div>
-      </div>
-    </div>
-
-    <div class="ci lv-c" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bc"><span class="ico">🔴</span> عاجل جداً</div>
-        <div class="ci-title">اشحن كل شيء على ١٠٠٪ — الحين</div>
-        <div class="ci-desc">باور ستيشن، باور بانك، كل الهواتف، الراديو، اللابتوب. <strong>كل جهاز ١٠٠٪ قبل انقطاع الكهرباء.</strong></div>
-        <div class="ci-en">Charge everything to 100% NOW — power station, banks, phones, radio</div>
-      </div>
-    </div>
-
-    <div class="ci lv-c" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bc"><span class="ico">🔴</span> عاجل جداً</div>
-        <div class="ci-title">املأ خزان السيارة بالكامل — الحين</div>
-        <div class="ci-desc">الوقود يُغلق مبكراً في أوقات الأزمات. <strong>اجعل خزان السيارة ممتلئاً دائماً من الآن.</strong></div>
-        <div class="ci-en">Fill vehicle fuel tank — never let it drop below half from now on</div>
-      </div>
-    </div>
-
-    <div class="ci lv-i" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bi"><span class="ico">🟡</span> مهم</div>
-        <div class="ci-title">جهّز مخزون طعام لـ ١٤ يوماً</div>
-        <div class="ci-desc">معلبات، أرز، طحين، بقوليات، حليب UHT. <strong>تجنّب كل ما يحتاج تبريداً.</strong></div>
-        <div class="ci-en">14-day supply — canned goods, rice, flour, lentils, UHT milk. No refrigerated items</div>
-      </div>
-    </div>
-
-    <div class="ci lv-i" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bi"><span class="ico">🟡</span> مهم</div>
-        <div class="ci-title">حدّد غرفة الإيواء داخل المنزل</div>
-        <div class="ci-desc"><strong>الغرفة الأبعد عن الجدران الخارجية، الطابق الأوسط.</strong> جهّز شريطاً لاصقاً وبلاستيكاً لسد الفتحات ضد الدخان السام.</div>
-        <div class="ci-en">Innermost room, middle floor. Duct tape + plastic sheeting to seal gaps</div>
-      </div>
-    </div>
-
-    <div class="ci lv-i" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bi"><span class="ico">🟡</span> مهم</div>
-        <div class="ci-title">جهّز الوثائق في حقيبة مقاومة للماء</div>
-        <div class="ci-desc">جوازات سفر، هويات، وثائق تأمين، سجلات طبية، <strong>نقود سائلة أوراق صغيرة.</strong> جاهزة في أقل من دقيقة.</div>
-        <div class="ci-en">Passports, IDs, insurance, medical records, small-bill cash — grab in under 60 seconds</div>
-      </div>
-    </div>
-
-    <div class="ci lv-i" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bi"><span class="ico">🟡</span> مهم</div>
-        <div class="ci-title">تفقّد الأدوية — مخزون ٧ أيام على الأقل لكل فرد</div>
-        <div class="ci-desc">تحقق من مخزون أدويتك الآن. <strong>أي دواء أقل من ٧ أيام — جدّده اليوم.</strong> أضف مسكنات ألم وأملاح معالجة فموية (ORS).</div>
-        <div class="ci-en">7+ day supply per person. Refill now. Add pain relievers and ORS sachets</div>
-      </div>
-    </div>
-
-    <div class="ci lv-i" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bi"><span class="ico">🟡</span> مهم</div>
-        <div class="ci-title">حدّد نقطة تجمّع عائلية وجهة تواصل خارج الكويت</div>
-        <div class="ci-desc">مكان واضح يلتقي فيه الجميع إذا تعذّر العودة للمنزل. <strong>شخص واحد خارج البلد للتنسيق.</strong> أبلغ الجميع الآن.</div>
-        <div class="ci-en">Fixed meeting point + one out-of-country contact. Tell everyone now</div>
-      </div>
-    </div>
-
-    <div class="ci lv-info" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge binfo"><span class="ico">🔵</span> تجهيز</div>
-        <div class="ci-title">احصل على كمامات N95 لكل فرد في المنزل</div>
-        <div class="ci-desc">ضرب محطات الكهرباء يطلق ملوثات سامة. <strong>كمام واحد على الأقل لكل شخص</strong> بالقرب من غرفة الإيواء.</div>
-        <div class="ci-en">Min 1 x N95 per person — power plant strikes release toxic industrial pollutants</div>
-      </div>
-    </div>
-
-    <div class="ci lv-info" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge binfo"><span class="ico">🔵</span> تجهيز</div>
-        <div class="ci-title">إذا كنت مقيماً — سجّل في سفارة بلدك الآن</div>
-        <div class="ci-desc">السفارات تنظّم الإخلاء <strong>للمسجلين فقط.</strong> للمواطنين الكويتيين: تأكد من صلاحية جوازات السفر لكل أفراد العائلة.</div>
-        <div class="ci-en">Expats: register with your embassy. Kuwaiti nationals: ensure all passports are valid</div>
-      </div>
-    </div>
-
-    <div class="ci lv-info" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge binfo"><span class="ico">🔵</span> تجهيز</div>
-        <div class="ci-title">احصل على راديو يعمل بالبطاريات أو الدينامو</div>
-        <div class="ci-desc">عند انقطاع الإنترنت والكهرباء، <strong>الراديو هو المصدر الوحيد الموثوق.</strong> لا تعتمد على واتساب أثناء الأزمة.</div>
-        <div style="margin-top:8px;">
-          <a href="https://tbarkstore.com/search?type=product&options%255Bunavailable_products%255D=last&options%255Bprefix%255D=last&q=%D8%B1%D8%A7%D8%AF%D9%8A%D9%88" target="_blank"
-            style="display:inline-flex;align-items:center;gap:6px;background:rgba(40,200,120,.12);border:1px solid var(--green-d);color:var(--green);font-family:var(--mono);font-size:11px;padding:5px 12px;text-decoration:none;letter-spacing:.06em;">
-            🛒 اشترِ راديو — Tbark Store
-          </a>
-        </div>
-        <div class="ci-en">Battery or hand-crank radio — only reliable source when internet and power fail</div>
-      </div>
-    </div>
-
-  </div>
-  <div class="mathbox">
-    <div class="mathbox-title">// حسابات تخزين الماء · WATER STORAGE MATH</div>
-    <div class="mrow"><span>الحد الأدنى للبالغ (شرب فقط)</span><span class="mval">٢ لتر / يوم</span></div>
-    <div class="mrow"><span>٥٠ جالون (١٩٠ لتر) — شخص واحد</span><span class="mval">= ٩٥ يوم</span></div>
-    <div class="mrow"><span>٥٠ جالون — عائلة من ٤ أفراد</span><span class="mval">= ٢٤ يوم</span></div>
-    <div class="mrow"><span>٢٠ جالون — عائلة من ٤ أفراد</span><span class="mval">= ٩.٥ يوم</span></div>
-    <div class="mrow"><span>الحد الأدنى الموصى به (عائلة ٤)</span><span class="mval">+٤٠ جالون</span></div>
-  </div>
-</div>
-
-<!-- S2 -->
-<div class="section" id="s2">
-  <div class="sec-head">
-    <div class="sec-num">02</div>
-    <div>
-      <div class="sec-title">أثناء <em>الضربة</em> <span class="en" data-en="During a Strike">EN</span></div>
-      <div class="sec-desc">سمعت انفجار أو تحذير صواريخ — نفّذ بالترتيب فوراً</div>
-    </div>
-  </div>
-  <div class="intro">🔴 الترتيب مهم. نفّذ هذه الخطوات بهدوء وبالتسلسل.</div>
-  <div class="checklist">
-
-    <div class="ci lv-c" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bc"><span class="ico">🔴</span> فوري — الخطوة ١</div>
-        <div class="ci-title">انزل إلى أسفل المبنى — ابتعد عن كل النوافذ</div>
-        <div class="ci-desc"><strong>الطابق الأرضي أو الأول.</strong> الزجاج وضغط الانفجارات هما الخطر الفوري. انحنِ تحت مستوى النوافذ إذا لم تستطع المغادرة.</div>
-        <div class="ci-en">Ground or first floor immediately — below window level. Glass and blast pressure are the danger</div>
-      </div>
-    </div>
-
-    <div class="ci lv-c" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bc"><span class="ico">🔴</span> فوري — الخطوة ٢</div>
-        <div class="ci-title">اذهب إلى غرفة الإيواء — أغلق كل الفتحات</div>
-        <div class="ci-desc">أغلق الأبواب والنوافذ. <strong>المكيف على الهواء الداخلي فقط — لا هواء خارجي.</strong> سُدّ الفتحات بالشريط والبلاستيك ضد الدخان السام.</div>
-        <div class="ci-en">Seal all gaps. AC on recirculation ONLY — no outside air. Duct tape all openings</div>
-      </div>
-    </div>
-
-    <div class="ci lv-c" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bc"><span class="ico">🔴</span> فوري — الخطوة ٣</div>
-        <div class="ci-title">لا تخرج من المبنى — انتظر التعليمات الرسمية</div>
-        <div class="ci-desc"><strong>البقاء داخل مبنى صلب أسلم بكثير من الخروج أثناء الضربة.</strong> انتظر التأكيد الرسمي قبل أي تحرك.</div>
-        <div class="ci-en">Staying inside a solid building is far safer than exiting during active strikes</div>
-      </div>
-    </div>
-
-    <div class="ci lv-i" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bi"><span class="ico">🟡</span> مهم</div>
-        <div class="ci-title">شغّل الراديو — المصادر الرسمية فقط</div>
-        <div class="ci-desc"><strong>تجاهل كل واتساب وسوشيال ميديا تماماً.</strong> الراديو هو المصدر الأكثر موثوقية عند انقطاع الإنترنت.</div>
-        <div class="ci-en">Radio only — ignore ALL WhatsApp and social media during an active incident</div>
-      </div>
-    </div>
-
-    <div class="ci lv-i" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bi"><span class="ico">🟡</span> مهم</div>
-        <div class="ci-title">البس كمام N95 إذا رأيت دخاناً أو شعرت برائحة كيميائية</div>
-        <div class="ci-desc">ضرب محطة الكهرباء يطلق ملوثات صناعية. <strong>البسه فوراً</strong> ولا تخلعه إلا في مكان محكم الإغلاق أو هواء نقي.</div>
-        <div class="ci-en">Put on N95 immediately — do not remove until in sealed room or confirmed clear air</div>
-      </div>
-    </div>
-
-  </div>
-  <div class="never-box">
-    <div class="never-title">تجنّب هذه الأخطاء <span style="font-family:var(--mono);font-size:10px;color:var(--text-d);font-weight:400;margin-right:6px">AVOID</span></div>
-    <div class="ni">تذهب لتصوير أو مشاهدة موقع الضربة</div>
-    <div class="ni">تستخدم المصعد — السلالم فقط</div>
-    <div class="ni">تضيء شمعة إذا كان هناك احتمال تسريب غاز</div>
-    <div class="ni">تفتح النوافذ لتنظر ما يحدث</div>
-    <div class="ni">تخرج لمساعدة أحد قبل انتهاء الضربة — ستصبح ضحية بدلاً من منقذ</div>
-  </div>
-</div>
-
-<!-- S3 -->
-<div class="section" id="s3">
-  <div class="sec-head">
-    <div class="sec-num">03</div>
-    <div>
-      <div class="sec-title">أزمة <em>المياه</em> <span class="en" data-en="Water Crisis — Post Strike">EN</span></div>
-      <div class="sec-desc">بعد انقطاع المياه — كيف تدير ما عندك</div>
-    </div>
-  </div>
-  <div class="intro">💧 المياه المخزونة هي مخزونك الوحيد حتى تعود الإمدادات. هذه الخطوات تساعدك على إدارتها بشكل صحيح.</div>
-  <div class="checklist">
-
-    <div class="ci lv-p" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bp"><span class="ico">🟢</span> أولوية</div>
-        <div class="ci-title">ابدأ تقنين الماء فوراً — ٢ لتر / شخص / يوم للشرب فقط</div>
-        <div class="ci-desc">استخدم المخزون بحكمة من اليوم الأول. <strong>٢ لتر للشرب، والباقي للضرورة.</strong></div>
-        <div class="ci-en">2L/person/day drinking only — do not assume quick recovery of supply</div>
-      </div>
-    </div>
-
-    <div class="ci lv-p" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bp"><span class="ico">🟢</span> أولوية</div>
-        <div class="ci-title">لا تشرب ماء الشبكة حتى يصدر تصريح رسمي</div>
-        <div class="ci-desc">حتى لو استمر الضخ، انتظر تصريحاً رسمياً قبل الاستخدام. <strong>المياه المخزونة مسبقاً هي الأآمن.</strong></div>
-        <div class="ci-en">Tap water may still flow but could be contaminated — wait for official clearance</div>
-      </div>
-    </div>
-
-    <div class="ci lv-i" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bi"><span class="ico">🟡</span> مهم</div>
-        <div class="ci-title">استخدم الشطّاف المتنقل وصحوناً بلاستيكية</div>
-        <div class="ci-desc">كل لتر توفّره في النظافة = <strong>لتر إضافي للشرب.</strong> صحون للاستعمال مرة واحدة = لا غسيل أواني.</div>
-        <div class="ci-en">Every liter saved on hygiene is an extra liter for drinking</div>
-      </div>
-    </div>
-
-    <div class="ci lv-i" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bi"><span class="ico">🟡</span> مهم</div>
-        <div class="ci-title">اجمع كل وعاء يمكنه تخزين الماء</div>
-        <div class="ci-desc">إذا كان الماء لا يزال يجري، <strong>املأ كل شيء فوراً</strong>: أحواض، برطمانات، قدور، كولر، أكياس نظيفة. قد يكون لديك دقائق فقط.</div>
-        <div class="ci-en">If water still flows — fill everything immediately. You may have minutes only</div>
-      </div>
-    </div>
-
-    <div class="ci lv-info" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge binfo"><span class="ico">🔵</span> متابعة</div>
-        <div class="ci-title">تابع مراكز توزيع الماء الحكومية</div>
-        <div class="ci-desc">الحكومة ستُنشئ نقاط توزيع طوارئ. <strong>الإذاعة الرسمية ستعلن المواقع.</strong> اعرف أقرب نقطة محتملة لك الآن.</div>
-        <div class="ci-en">Government will set up emergency distribution — radio will announce locations</div>
-      </div>
-    </div>
-
-  </div>
-  <div class="mathbox">
-    <div class="mathbox-title">// حسابات التقنين · RATIONING MATH</div>
-    <div class="mrow"><span>الحد الأدنى للشرب — بالغ</span><span class="mval">٢ لتر / يوم</span></div>
-    <div class="mrow"><span>نظافة شخصية (مع شطّاف)</span><span class="mval">~١ لتر / يوم</span></div>
-    <div class="mrow"><span>طبخ أساسي</span><span class="mval">~٠.٥ لتر / يوم</span></div>
-    <div class="mrow"><span>الإجمالي الأدنى / شخص / يوم</span><span class="mval">~٣.٥ لتر</span></div>
-    <div class="mrow"><span>٥٠ جالون (١٩٠ لتر) — شخص واحد</span><span class="mval">٥٤ يوم</span></div>
-    <div class="mrow"><span>٥٠ جالون (١٩٠ لتر) — عائلة ٤</span><span class="mval">١٣.٦ يوم</span></div>
-  </div>
-
-  <!-- WATER SAFETY PROTOCOL — Crisis24 -->
-  <div style="margin-top:20px;">
-    <div style="font-family:var(--mono);font-size:10px;color:var(--blue);letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px;">
-      بروتوكول سلامة المياه · WATER SAFETY PROTOCOL
-      <span style="color:var(--border2);margin-right:8px;">— Crisis24</span>
-    </div>
-
-    <!-- Two types of contamination -->
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
-
-      <div style="background:var(--bg2);border:1px solid var(--border);border-top:3px solid var(--red);padding:16px;">
-        <div style="font-size:14px;font-weight:700;color:var(--text-b);margin-bottom:6px;">🦠 تلوث جرثومي</div>
-        <div style="font-size:13px;color:var(--text-d);line-height:1.65;margin-bottom:10px;">يسبب مرضاً سريعاً. يشمل بكتيريا الإسهال والتيفوئيد وهيباتيس A.</div>
-        <div style="font-size:13px;color:var(--text);line-height:1.65;background:var(--bg3);padding:10px;border-right:2px solid var(--green);">
-          ✓ الغلي (الأفضل)<br>
-          ✓ الكلور المعتمد<br>
-          ✓ فلتر جرثومي + تخزين آمن
-        </div>
-      </div>
-
-      <div style="background:var(--bg2);border:1px solid var(--border);border-top:3px solid var(--amber);padding:16px;">
-        <div style="font-size:14px;font-weight:700;color:var(--text-b);margin-bottom:6px;">☣️ تلوث كيميائي</div>
-        <div style="font-size:13px;color:var(--text-d);line-height:1.65;margin-bottom:10px;">الغلي لا يزيله — بل قد يركّزه. ناتج من ضرب محطات التحلية.</div>
-        <div style="font-size:13px;color:var(--text);line-height:1.65;background:var(--bg3);padding:10px;border-right:2px solid var(--amber);">
-          ✓ مياه زجاجية مختومة فقط<br>
-          ✓ توصيل موثوق من مصدر رسمي<br>
-          ✗ لا تغلي — يُركّز المواد الكيميائية
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Safe water chain -->
-    <div style="background:var(--bg2);border:1px solid var(--border);padding:16px;margin-bottom:14px;">
-      <div style="font-size:14px;font-weight:700;color:var(--text-b);margin-bottom:12px;">سلسلة الماء الآمن — اتبعها بالترتيب</div>
-      <div style="display:flex;align-items:center;gap:0;flex-wrap:wrap;">
-        <div style="text-align:center;padding:10px 14px;background:var(--bg3);border:1px solid var(--border2);">
-          <div style="font-size:18px;">🧹</div>
-          <div style="font-size:12px;color:var(--text);margin-top:4px;">فلتر الماء العكر<br><span style="color:var(--text-d);font-size:11px;">قماش نظيف أو فلتر</span></div>
-        </div>
-        <div style="font-size:18px;color:var(--border2);padding:0 6px;">←</div>
-        <div style="text-align:center;padding:10px 14px;background:var(--bg3);border:1px solid var(--border2);">
-          <div style="font-size:18px;">♨️</div>
-          <div style="font-size:12px;color:var(--text);margin-top:4px;">عقّم للجراثيم<br><span style="color:var(--text-d);font-size:11px;">غلي أو كلور معتمد</span></div>
-        </div>
-        <div style="font-size:18px;color:var(--border2);padding:0 6px;">←</div>
-        <div style="text-align:center;padding:10px 14px;background:var(--bg3);border:1px solid var(--border2);">
-          <div style="font-size:18px;">🫙</div>
-          <div style="font-size:12px;color:var(--text);margin-top:4px;">خزّن في وعاء نظيف<br><span style="color:var(--text-d);font-size:11px;">غطاء محكم — اسكب ولا تغمس</span></div>
-        </div>
-        <div style="font-size:18px;color:var(--border2);padding:0 6px;">←</div>
-        <div style="text-align:center;padding:10px 14px;background:var(--bg3);border:1px solid var(--border2);">
-          <div style="font-size:18px;">🙌</div>
-          <div style="font-size:12px;color:var(--text);margin-top:4px;">اغسل يديك<br><span style="color:var(--text-d);font-size:11px;">بعد الحمام وقبل الأكل</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Health warnings -->
-    <div style="background:rgba(224,53,53,.06);border:1px solid var(--red-d);padding:16px;">
-      <div style="font-size:14px;font-weight:700;color:var(--text-b);margin-bottom:10px;">⚠ علامات تحتاج رعاية طبية فورية</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <div style="font-size:13px;color:var(--text-d);padding:8px 10px;background:var(--bg3);border-right:2px solid var(--red);">
-          <strong style="color:var(--text);">الجفاف</strong> — إسهال مستمر أو تقيؤ. الأولوية: سوائل وأملاح معالجة فموية (ORS)
-        </div>
-        <div style="font-size:13px;color:var(--text-d);padding:8px 10px;background:var(--bg3);border-right:2px solid var(--red);">
-          <strong style="color:var(--text);">ضربة الشمس</strong> — احمرار شديد، تشوش ذهني، توقف التعرق في الحر. طوارئ فورية
-        </div>
-        <div style="font-size:13px;color:var(--text-d);padding:8px 10px;background:var(--bg3);border-right:2px solid var(--amber);">
-          <strong style="color:var(--text);">الأدوية</strong> — كثير من الأدوية تحتاج ماء نظيف للتحضير. لا تستخدم ماء مشكوك فيه
-        </div>
-        <div style="font-size:13px;color:var(--text-d);padding:8px 10px;background:var(--bg3);border-right:2px solid var(--amber);">
-          <strong style="color:var(--text);">الأطفال والرضع</strong> — الأعلى خطراً. حليب الصيغة يحتاج ماء مغلياً ومعقّماً
-        </div>
-      </div>
-    </div>
-
-    <div style="margin-top:10px;font-family:var(--mono);font-size:9px;color:var(--border2);letter-spacing:.08em;">SOURCE: CRISIS24 HEALTH INTELLIGENCE · MARCH 2026</div>
-  </div>
-</div>
-
-<!-- S4 -->
-<div class="section" id="s4">
-  <div class="sec-head">
-    <div class="sec-num">04</div>
-    <div>
-      <div class="sec-title">انقطاع <em>الكهرباء</em> <span class="en" data-en="Power Outage — Post Strike">EN</span></div>
-      <div class="sec-desc">بعد انقطاع الكهرباء — كيف تدير طاقتك وطعامك</div>
-    </div>
-  </div>
-  <div class="heat">
-    <div class="heat-title">التبريد أولوية في الكويت</div>
-    <div class="heat-text">بلا كيف، الحرارة داخل المنزل صيفاً تتجاوز ٤٥°. الأطفال وكبار السن يحتاجون أولوية في التبريد والترطيب. المروحة + الماء يكفيان كحد أدنى.</div>
-  </div>
-  <div class="checklist">
-
-    <div class="ci lv-p" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bp"><span class="ico">🟢</span> أولوية</div>
-        <div class="ci-title">افصل الأجهزة الكبيرة عن الكهرباء فوراً — مكيف، ثلاجة، غسالة</div>
-        <div class="ci-desc">عند عودة الكهرباء ستكون هناك <strong>طفرة كهربائية قد تحرق الأجهزة.</strong> افصلها الآن. أعد توصيلها واحداً واحداً ببطء.</div>
-        <div class="ci-en">Unplug all large appliances — power surge on return will destroy them if connected</div>
-      </div>
-    </div>
-
-    <div class="ci lv-p" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bp"><span class="ico">🟢</span> أولوية</div>
-        <div class="ci-title">وزّع الباور ستيشن بحكمة — الأجهزة الحرجة أولاً</div>
-        <div class="ci-desc">الترتيب: <strong>هاتف ← راديو ← إضاءة.</strong> لا ترفيه. افترض أن الانقطاع سيستمر أياماً.</div>
-        <div class="ci-en">Phone → radio → lighting. No entertainment. Plan for days, not hours</div>
-      </div>
-    </div>
-
-    <div class="ci lv-i" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bi"><span class="ico">🟡</span> مهم</div>
-        <div class="ci-title">استعمل المروحة بدلاً من المكيف</div>
-        <div class="ci-desc">المكيف يستهلك ضعف طاقة المروحة. <strong>مروحة + فوطة مبللة</strong> تمدّ الباور ستيشن بشكل كبير.</div>
-        <div class="ci-en">Fan uses half the power of AC. Fan + wet towel extends your power supply significantly</div>
-      </div>
-    </div>
-
-    <div class="ci lv-i" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bi"><span class="ico">🟡</span> مهم</div>
-        <div class="ci-title">تعامل مع الثلاجة: لا تفتحها إلا للضرورة القصوى</div>
-        <div class="ci-desc"><strong>ثلاجة مغلقة: ٤ ساعات آمنة. فريزر ممتلئ: ٤٨ ساعة. فريزر نصف ممتلئ: ٢٤ ساعة.</strong> بعدها تخلّص من الطعام.</div>
-        <div class="ci-en">Fridge: 4hrs safe. Full freezer: 48hrs. Half-full: 24hrs. After that — discard</div>
-      </div>
-    </div>
-
-    <div class="ci lv-i" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bi"><span class="ico">🟡</span> مهم</div>
-        <div class="ci-title">الستوف المتنقل للطبخ — في منطقة مفتوحة أو مهوّاة فقط</div>
-        <div class="ci-desc"><strong>لا تشغّل الغاز في غرفة مغلقة أبداً.</strong> أول أكسيد الكربون قاتل وبلا رائحة.</div>
-        <div class="ci-en">NEVER run gas in enclosed room — carbon monoxide is odorless and lethal</div>
-      </div>
-    </div>
-
-  </div>
-  <div class="mathbox">
-    <div class="mathbox-title">// سلامة الطعام بلا كهرباء · FOOD SAFETY WITHOUT POWER</div>
-    <div class="mrow"><span>الثلاجة (باب مغلق)</span><span class="mval">٤ ساعات</span></div>
-    <div class="mrow"><span>الفريزر الممتلئ</span><span class="mval">٤٨ ساعة</span></div>
-    <div class="mrow"><span>الفريزر نصف الممتلئ</span><span class="mval">٢٤ ساعة</span></div>
-    <div class="mrow"><span>بعد انتهاء المدة</span><span class="mval">تخلّص منه</span></div>
-  </div>
-</div>
-
-<!-- S5 -->
-<div class="section" id="s5">
-  <div class="sec-head">
-    <div class="sec-num">05</div>
-    <div>
-      <div class="sec-title"><em>الإخلاء</em> <span class="en" data-en="Evacuation">EN</span></div>
-      <div class="sec-desc">إذا قررت المغادرة — خطوات الإخلاء الصحيحة</div>
-    </div>
-  </div>
-  <div class="intro">إذا قررت المغادرة، الخروج المبكر أسهل وأأمن من الانتظار. إليك ما تحتاج تجهّزه.</div>
-  <div class="checklist">
-
-    <div class="ci lv-c" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bc"><span class="ico">🔴</span> قبل المغادرة</div>
-        <div class="ci-title">حقيبة الطوارئ جاهزة مسبقاً — لا تجمع الأشياء عند الإخلاء</div>
-        <div class="ci-desc"><strong>وثائق + أدوية + ماء ٣ أيام + طعام ٣ أيام + شاحن + نقود.</strong> حقيبة واحدة لكل شخص، جاهزة الآن.</div>
-        <div class="ci-en">Docs, meds, 3-day water + food, charger, cash. One bag per person, ready now</div>
-      </div>
-    </div>
-
-    <div class="ci lv-i" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bi"><span class="ico">🟡</span> مهم</div>
-        <div class="ci-title">اعرف مسارين للخروج من الكويت مسبقاً</div>
-        <div class="ci-desc"><strong>المسار ١:</strong> مطار الكويت الدولي. <strong>المسار ٢:</strong> منفذ النويصيب / الجهراء البري نحو السعودية. ادرسهما الآن.</div>
-        <div class="ci-en">Route 1: Kuwait International Airport · Route 2: Nuwaiseeb / Jahra land crossing → Saudi Arabia</div>
-      </div>
-    </div>
-
-    <div class="ci lv-i" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bi"><span class="ico">🟡</span> مهم</div>
-        <div class="ci-title">إذا كنت مقيماً — تواصل مع سفارة بلدك عند التصعيد</div>
-        <div class="ci-desc">السفارات تنظّم الإخلاء للمسجلين. اتصل بها مبكراً. <strong>للمواطنين الكويتيين:</strong> تابع تعليمات وزارة الداخلية والدفاع المدني مباشرة.</div>
-        <div class="ci-en">Expats: contact embassy early. Kuwaiti nationals: follow Ministry of Interior and Civil Defence</div>
-      </div>
-    </div>
-
-    <div class="ci lv-i" onclick="tog(this)">
-      <div class="cbox"></div><div class="cc">
-        <div class="badge bi"><span class="ico">🟡</span> مهم</div>
-        <div class="ci-title">لا تنتظر الأمر الرسمي إذا كان الوضع يتدهور بسرعة</div>
-        <div class="ci-desc"><strong>الخروج المبكر أسلم بكثير.</strong> السلطات قد تتأخر لأسباب سياسية. إذا رأيت تدهوراً واضحاً، اتخذ قرارك.</div>
-        <div class="ci-en">Early departure is vastly safer — authorities may delay for political reasons</div>
-      </div>
-    </div>
-
-  </div>
-  <div class="porder">
-    <div class="porder-title">✓ أولويات الإخلاء <span style="font-family:var(--mono);font-size:10px;color:var(--text-d);font-weight:400">EVACUATION ORDER</span></div>
-    <div class="pitem"><span class="pnum">١.</span> الأشخاص — الجميع يغادر معاً أو بخطة واضحة</div>
-    <div class="pitem"><span class="pnum">٢.</span> جوازات السفر والهويات — إلزامية دائماً</div>
-    <div class="pitem"><span class="pnum">٣.</span> جميع الأدوية — لا تُترك أبداً</div>
-    <div class="pitem"><span class="pnum">٤.</span> حقيبة الطوارئ — ماء وطعام ٣ أيام + شاحن + نقود</div>
-    <div class="pitem">كل شيء آخر قابل للاستبدال. لا تخاطر بحياتك من أجل الممتلكات.</div>
-  </div>
-</div>
-
-<!-- S6 -->
-<div class="section" id="s6">
-  <div class="sec-head">
-    <div class="sec-num">06</div>
-    <div>
-      <div class="sec-title">أرقام الطوارئ <em>وخطتنا العائلية</em> <span class="en" data-en="Emergency Contacts & Family Plan">EN</span></div>
-      <div class="sec-desc">أرقام الكويت الرسمية + خطتك الشخصية</div>
-    </div>
-  </div>
-
-  <div style="font-size:13px;font-weight:700;color:var(--text-d);letter-spacing:.06em;margin-bottom:12px;text-transform:uppercase">
-    أرقام طوارئ الكويت <span style="font-family:var(--mono);font-size:9px">KUWAIT EMERGENCY NUMBERS</span>
-  </div>
-  <div class="contacts">
-    <div class="contact-card">
-      <div class="contact-lbl">General Emergency · الطوارئ العامة</div>
-      <div class="contact-num">١١٢</div>
-      <div class="contact-name">الطوارئ العامة</div>
-    </div>
-    <div class="contact-card">
-      <div class="contact-lbl">Ambulance · الإسعاف</div>
-      <div class="contact-num">٧٧٧</div>
-      <div class="contact-name">الإسعاف</div>
-    </div>
-    <div class="contact-card">
-      <div class="contact-lbl">Fire Department · الإطفاء</div>
-      <div class="contact-num">٩١١</div>
-      <div class="contact-name">الإطفاء</div>
-    </div>
-    <div class="contact-card">
-      <div class="contact-lbl">Police · الشرطة</div>
-      <div class="contact-num">١١٢</div>
-      <div class="contact-name">الشرطة</div>
-    </div>
-  </div>
-
-  <div style="font-size:13px;font-weight:700;color:var(--text-d);letter-spacing:.06em;margin-bottom:12px;margin-top:22px;text-transform:uppercase">
-    خطتنا العائلية <span style="font-family:var(--mono);font-size:9px">OUR FAMILY PLAN — FILL IN</span>
-  </div>
-  <div class="fgrid">
-    <div class="ffield"><label>غرفة الإيواء · Shelter Room</label><input type="text" placeholder="مثال: غرفة النوم الرئيسية، الطابق الثاني"></div>
-    <div class="ffield"><label>نقطة التجمع العائلية · Meeting Point</label><input type="text" placeholder="عنوان أو معلم محدد"></div>
-    <div class="ffield"><label>مخزون الماء (جالون) · Water Stored</label><input type="text" placeholder="مثال: ٤٠ جالون"></div>
-    <div class="ffield"><label>مخزون الطعام (أيام) · Food Supply</label><input type="text" placeholder="مثال: ١٤ يوم"></div>
-    <div class="ffield"><label>مسار إخلاء ١ · Evac Route 1</label><input type="text" placeholder="مثال: مطار الكويت الدولي"></div>
-    <div class="ffield"><label>مسار إخلاء ٢ · Evac Route 2</label><input type="text" placeholder="مثال: منفذ النويصيب — السعودية"></div>
-    <div class="ffield"><label>سفارتي + رقم الطوارئ · My Embassy</label><input type="text" placeholder="اسم السفارة ورقم الطوارئ"></div>
-    <div class="ffield"><label>جهة تواصل خارج الكويت · Out-of-Country Contact</label><input type="text" placeholder="الاسم ورقم الهاتف"></div>
-  </div>
-
-  <div style="margin-top:22px;padding:14px 16px;background:var(--bg2);border:1px solid var(--border);font-size:13px;color:var(--text-d);line-height:1.7;text-align:center">
-    هذا الدليل للتوعية المدنية العامة — اتبع دائماً التعليمات الرسمية لسلطات الدفاع المدني الكويتية<br>
-    <span style="font-family:var(--mono);font-size:9px;color:var(--border2);letter-spacing:.1em">جهّز نفسك — الكويت · ٢٠٢٦ · CIVILIAN PREPAREDNESS GUIDE</span>
-  </div>
-</div>
-
-<script>
-  function show(id, btn) {
-    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    btn.classList.add('active');
-    updateP();
-  }
-  function tog(el) { el.classList.toggle('done'); updateP(); }
-  function updateP() {
-    const all = document.querySelectorAll('.ci');
-    const done = document.querySelectorAll('.ci.done');
-    const pct = all.length ? done.length / all.length * 100 : 0;
-    document.getElementById('pf').style.width = pct + '%';
-    const toAr = n => n.toString().replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
-    document.getElementById('pc').textContent = toAr(done.length) + ' / ' + toAr(all.length) + ' بند مكتمل';
-  }
-  updateP();
-</script>
-
-<!-- S7 SHELTERS -->
-<div class="section" id="s7">
-  <div class="sec-head">
-    <div class="sec-num">07</div>
-    <div>
-      <div class="sec-title">مراكز <em>الإيواء</em> <span class="en" data-en="Civil Defence Shelter Locations">EN</span></div>
-      <div class="sec-desc">المدارس الرسمية المعتمدة من الدفاع المدني — ١٢٩ موقع في ٦ محافظات</div>
-    </div>
-  </div>
-
-  <div style="background:rgba(224,53,53,.07);border:1px solid var(--red-d);padding:14px 18px;margin-bottom:20px;display:flex;align-items:flex-start;gap:12px;">
-    <div style="font-size:20px;flex-shrink:0;">🚨</div>
-    <div>
-      <div style="font-size:15px;font-weight:700;color:var(--text-b);margin-bottom:4px;">في حالة الطوارئ — توجّه إلى أقرب مبنى في القائمة أدناه</div>
-      <div style="font-size:13px;color:var(--text-d);">هذه المدارس هي مقار الإيواء الرسمية المعتمدة من الدفاع المدني الكويتي · In an emergency go directly to the nearest building on this list</div>
-    </div>
-  </div>
-
-  <!-- GOV FILTER BUTTONS -->
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;" id="govFilters">
-    <button onclick="filterGov('all')" class="gf-btn gf-active" style="padding:7px 16px;font-family:var(--ar);font-size:13px;font-weight:700;background:var(--amber);color:var(--bg);border:none;cursor:pointer;">الكل</button>
-    <button onclick="filterGov('asimah')" class="gf-btn" style="padding:7px 16px;font-family:var(--ar);font-size:13px;font-weight:700;background:var(--bg3);color:#e8c96e;border:1px solid #5a4a1a;cursor:pointer;">العاصمة <span style="font-family:var(--mono);font-size:10px;">22</span></button>
-    <button onclick="filterGov('hawalli')" class="gf-btn" style="padding:7px 16px;font-family:var(--ar);font-size:13px;font-weight:700;background:var(--bg3);color:#7ec6ff;border:1px solid #1e4a6a;cursor:pointer;">حولي <span style="font-family:var(--mono);font-size:10px;">17</span></button>
-    <button onclick="filterGov('mubarak')" class="gf-btn" style="padding:7px 16px;font-family:var(--ar);font-size:13px;font-weight:700;background:var(--bg3);color:#7effc0;border:1px solid #1a5a3a;cursor:pointer;">مبارك الكبير <span style="font-family:var(--mono);font-size:10px;">12</span></button>
-    <button onclick="filterGov('farwaniya')" class="gf-btn" style="padding:7px 16px;font-family:var(--ar);font-size:13px;font-weight:700;background:var(--bg3);color:#d7bde2;border:1px solid #4a3a5a;cursor:pointer;">الفروانية <span style="font-family:var(--mono);font-size:10px;">24</span></button>
-    <button onclick="filterGov('ahmadi')" class="gf-btn" style="padding:7px 16px;font-family:var(--ar);font-size:13px;font-weight:700;background:var(--bg3);color:#f39c6b;border:1px solid #5a3a1a;cursor:pointer;">الأحمدي <span style="font-family:var(--mono);font-size:10px;">30</span></button>
-    <button onclick="filterGov('jahra')" class="gf-btn" style="padding:7px 16px;font-family:var(--ar);font-size:13px;font-weight:700;background:var(--bg3);color:#ff9f9f;border:1px solid #5a2a2a;cursor:pointer;">الجهراء <span style="font-family:var(--mono);font-size:10px;">24</span></button>
-  </div>
-
-  <!-- SHELTER LIST -->
-  <div id="shelterList">
-
-  <!-- ASIMAH -->
-  <div class="gov-block" data-gov="asimah">
-    <div style="font-family:var(--condensed,var(--ar));font-size:18px;font-weight:900;color:#e8c96e;padding:12px 0 8px;border-bottom:2px solid #3a2a00;margin-bottom:10px;">محافظة العاصمة <span style="font-family:var(--mono);font-size:11px;color:var(--text-d);font-weight:400;margin-right:8px;">Al-Asimah · 22 shelters</span></div>
-    <div style="display:flex;flex-direction:column;gap:6px;">
-      <div class="shelter-row">Ahmed Shahab Al-Deen Secondary School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Ahmed+Shahab+Al-Deen+Secondary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Ahmadiyya Elementary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Ahmadiyya+Elementary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Mulla Sulaiman Al-Khenaini Elementary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Mulla+Sulaiman+Al-Khenaini+Elementary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Alshaya Elementary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Alshaya+Elementary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Essa Al Hamad High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Essa+Al+Hamad+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Faiha Middle School · <span>متوسطة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Faiha+Middle+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Qortuba High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Qortuba+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Um Habib Bint Al-Aas Al-Qurashiyyah High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Um+Habib+Bint+Al-Aas+Al-Qurashiyyah+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Uqab Al Khateeb High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Uqab+Al+Khateeb+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Amr Ibn Al-Aas Elementary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Amr+Ibn+Al-Aas+Elementary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Safia Bint Thabet Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Safia+Bint+Thabet+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Bilal Bin Rabah Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Bilal+Bin+Rabah+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Ishbiliya Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Ishbiliya+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Ahmed Sultan Butti Boutayeban Elementary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Ahmed+Sultan+Butti+Boutayeban+Elementary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Bahra Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Bahra+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Saad bin Al-Rabeeh Al-Ansari High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Saad+bin+Al-Rabeeh+Al-Ansari+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Zaid Bin Al-Khattab Elementary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Zaid+Bin+Al-Khattab+Elementary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Um Atiya Ansariya Elementary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Um+Atiya+Ansariya+Elementary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Shumukh Kindergarten · <span>روضة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Shumukh+Kindergarten+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Rayaheen Kindergarten · <span>روضة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Rayaheen+Kindergarten+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Khalifa Abdullah Al-Waqian Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Khalifa+Abdullah+Al-Waqian+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Hind Bint Aseed Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Hind+Bint+Aseed+Primary+School+Kuwait" target="_blank">📍</a></div>
-    </div>
-  </div>
-
-  <!-- HAWALLI -->
-  <div class="gov-block" data-gov="hawalli" style="margin-top:20px;">
-    <div style="font-family:var(--ar);font-size:18px;font-weight:900;color:#7ec6ff;padding:12px 0 8px;border-bottom:2px solid #1e3a5a;margin-bottom:10px;">محافظة حولي <span style="font-family:var(--mono);font-size:11px;color:var(--text-d);font-weight:400;margin-right:8px;">Hawalli · 17 shelters</span></div>
-    <div style="display:flex;flex-direction:column;gap:6px;">
-      <div class="shelter-row">Al-Jabriya Secondary School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Jabriya+Secondary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Mullah Hassan Al-Kandiry Secondary School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Mullah+Hassan+Al-Kandiry+Secondary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Saleh Shehab High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Saleh+Shehab+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Abu Ayyoub Al-Ansari Secondary School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Abu+Ayyoub+Al-Ansari+Secondary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Amra Bint Massoud Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Amra+Bint+Massoud+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Ahmed Al-Rubei High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Ahmed+Al-Rubei+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Khalida Bint Al-Aswad High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Khalida+Bint+Al-Aswad+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Ali Bin Abi-Taleb Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Ali+Bin+Abi-Taleb+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Jassiem Mohammed Al-Ibraheim Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Jassiem+Mohammed+Al-Ibraheim+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Hawmah Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Hawmah+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Rajaa Secondary / High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Rajaa+Secondary+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Abdullah Abdullatif Al-Omar Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Abdullah+Abdullatif+Al-Omar+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Kabbab Bin Al Arat Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Kabbab+Bin+Al+Arat+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Mohammad Al Shayji Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Mohammad+Al+Shayji+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Failaka Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Failaka+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Othman Abdullatif Al Othman Elementary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Othman+Abdullatif+Al+Othman+Elementary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Abdullah Khalaf Al-Dahyan Elementary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Abdullah+Khalaf+Al-Dahyan+Elementary+School+Kuwait" target="_blank">📍</a></div>
-    </div>
-  </div>
-
-  <!-- MUBARAK -->
-  <div class="gov-block" data-gov="mubarak" style="margin-top:20px;">
-    <div style="font-family:var(--ar);font-size:18px;font-weight:900;color:#7effc0;padding:12px 0 8px;border-bottom:2px solid #1a4a2a;margin-bottom:10px;">محافظة مبارك الكبير <span style="font-family:var(--mono);font-size:11px;color:var(--text-d);font-weight:400;margin-right:8px;">Mubarak Al-Kabeer · 12 shelters</span></div>
-    <div style="display:flex;flex-direction:column;gap:6px;">
-      <div class="shelter-row">Sabah Al-Salem High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Sabah+Al-Salem+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Sulaiman Al-Adsani High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Sulaiman+Al-Adsani+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Tolaitelah High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Tolaitelah+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Laila Al-Ghefariya High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Laila+Al-Ghefariya+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Abdullah Al-Mubarak Al-Sabah High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Abdullah+Al-Mubarak+Al-Sabah+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al Muhalib Kindergarten · <span>روضة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al+Muhalib+Kindergarten+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Idris Jassim Al-Drees Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Idris+Jassim+Al-Drees+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Maarouf Abdul Qader Al-Sarhan Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Maarouf+Abdul+Qader+Al-Sarhan+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Khalid Bin Al Waleed Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Khalid+Bin+Al+Waleed+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Munira Al Dhakan Elementary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Munira+Al+Dhakan+Elementary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Adan Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Adan+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Abdel Wahab Al-Faris Elementary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Abdel+Wahab+Al-Faris+Elementary+School+Kuwait" target="_blank">📍</a></div>
-    </div>
-  </div>
-
-  <!-- FARWANIYA -->
-  <div class="gov-block" data-gov="farwaniya" style="margin-top:20px;">
-    <div style="font-family:var(--ar);font-size:18px;font-weight:900;color:#d7bde2;padding:12px 0 8px;border-bottom:2px solid #3a2a4a;margin-bottom:10px;">محافظة الفروانية <span style="font-family:var(--mono);font-size:11px;color:var(--text-d);font-weight:400;margin-right:8px;">Al-Farwaniya · 24 shelters</span></div>
-    <div style="display:flex;flex-direction:column;gap:6px;">
-      <div class="shelter-row">Murshid Al-Bathal High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Murshid+Al-Bathal+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Saleh Al-Ruwaih High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Saleh+Al-Ruwaih+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Anas Bin Malek High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Anas+Bin+Malek+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Jleeb Al-Shuyoukh High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Jleeb+Al-Shuyoukh+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Khawla Bint Hakeem Secondary School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Khawla+Bint+Hakeem+Secondary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Mulla Abdulazziz Al-Anjary Intermediate School · <span>متوسطة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Mulla+Abdulazziz+Al-Anjary+Intermediate+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Omariya Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Omariya+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Andalous Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Andalous+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Abdulaziz Qasim Hamada Elementary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Abdulaziz+Qasim+Hamada+Elementary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Abdulaziz Al-Rasheed Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Abdulaziz+Al-Rasheed+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Um Al Munther Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Um+Al+Munther+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Umm Hani Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Umm+Hani+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Modhi Burjas Al-Sour Intermediate School · <span>متوسطة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Modhi+Burjas+Al-Sour+Intermediate+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Qais Bin Ubadah Intermediate School · <span>متوسطة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Qais+Bin+Ubadah+Intermediate+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Tariq Bin Ziyad Secondary School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Tariq+Bin+Ziyad+Secondary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Religious Institute Primary School (Boys) · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Religious+Institute+Primary+School+Kuwait+Boys" target="_blank">📍</a></div>
-      <div class="shelter-row">Religious Institute Primary School (Girls) · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Religious+Institute+Primary+School+Kuwait+Girls" target="_blank">📍</a></div>
-      <div class="shelter-row">Abdulrahman Ali Al-Badah Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Abdulrahman+Ali+Al-Badah+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Abdullatif Ibrahim Al-Dahim Intermediate School · <span>متوسطة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Abdullatif+Ibrahim+Al-Dahim+Intermediate+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Lulwa Al-Sayed Ahmed Al-Rifai Intermediate School · <span>متوسطة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Lulwa+Al-Sayed+Ahmed+Al-Rifai+Intermediate+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Mutawa Halima Faraj Al-Omar Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Mutawa+Halima+Faraj+Al-Omar+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Dalal Ahmed Besher Al-Roumi Secondary School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Dalal+Ahmed+Besher+Al-Roumi+Secondary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Dawgah Secondary School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Dawgah+Secondary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Majd Kindergarten · <span>روضة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Majd+Kindergarten+Kuwait" target="_blank">📍</a></div>
-    </div>
-  </div>
-
-  <!-- AHMADI -->
-  <div class="gov-block" data-gov="ahmadi" style="margin-top:20px;">
-    <div style="font-family:var(--ar);font-size:18px;font-weight:900;color:#f39c6b;padding:12px 0 8px;border-bottom:2px solid #4a2a0a;margin-bottom:10px;">محافظة الأحمدي <span style="font-family:var(--mono);font-size:11px;color:var(--text-d);font-weight:400;margin-right:8px;">Al-Ahmadi · 30 shelters</span></div>
-    <div style="display:flex;flex-direction:column;gap:6px;">
-      <div class="shelter-row">Abdullah Al-Ahmed Al-Sabah High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Abdullah+Al-Ahmed+Al-Sabah+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Sabahiya High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Sabahiya+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Fatma Bint Asad High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Fatma+Bint+Asad+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Hadiya High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Hadiya+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Ahmed Al-Farisi Secondary School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Ahmed+Al-Farisi+Secondary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Abdulrahman Al-Dakhil Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Abdulrahman+Al-Dakhil+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Abu Halifa Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Abu+Halifa+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Fahaheel Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Fahaheel+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Essa Abdullah Al-Houli High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Essa+Abdullah+Al-Houli+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Talha Bin Obaid High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Talha+Bin+Obaid+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Balat Al-Shuhada High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Balat+Al-Shuhada+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Anfal Kindergarten · <span>روضة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Anfal+Kindergarten+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Abeer Kindergarten · <span>روضة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Abeer+Kindergarten+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Janaan Kindergarten · <span>روضة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Janaan+Kindergarten+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Ahmadi Kindergarten · <span>روضة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Ahmadi+Kindergarten+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Laila Bint Al-Khatim Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Laila+Bint+Al-Khatim+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Noura Rashid Al-Saif Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Noura+Rashid+Al-Saif+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Ibda Kindergarten · <span>روضة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Ibda+Kindergarten+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Wafra Middle School · <span>متوسطة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Wafra+Middle+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Fatma Bint Hamza Abdul Mutalib Middle School · <span>متوسطة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Fatma+Bint+Hamza+Abdul+Mutalib+Middle+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Mawahib Kindergarten · <span>روضة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Mawahib+Kindergarten+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Basma Kindergarten · <span>روضة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Basma+Kindergarten+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Ajiyal Kindergarten · <span>روضة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Ajiyal+Kindergarten+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Farabi Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Farabi+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Khairan Joint School · <span>مختلط</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Khairan+Joint+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Siraj Kindergarten · <span>روضة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Siraj+Kindergarten+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Mohammed Ghaith Al-Mutawa Joint School · <span>مختلط</span> · <a href="https://www.google.com/maps/search/?api=1&query=Mohammed+Ghaith+Al-Mutawa+Joint+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Abu Hudhayfah Ibn Utbah Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Abu+Hudhayfah+Ibn+Utbah+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Hour Kindergarten · <span>روضة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Hour+Kindergarten+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Bustan Kindergarten · <span>روضة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Bustan+Kindergarten+Kuwait" target="_blank">📍</a></div>
-    </div>
-  </div>
-
-  <!-- JAHRA -->
-  <div class="gov-block" data-gov="jahra" style="margin-top:20px;">
-    <div style="font-family:var(--ar);font-size:18px;font-weight:900;color:#ff9f9f;padding:12px 0 8px;border-bottom:2px solid #4a1a1a;margin-bottom:10px;">محافظة الجهراء <span style="font-family:var(--mono);font-size:11px;color:var(--text-d);font-weight:400;margin-right:8px;">Al-Jahra · 24 shelters</span></div>
-    <div style="display:flex;flex-direction:column;gap:6px;">
-      <div class="shelter-row">Muhammad Saleh Al-Adasani Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Muhammad+Saleh+Al-Adasani+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Youssif Al-Athbiey Al-Sabah High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Youssif+Al-Athbiey+Al-Sabah+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Nowar Bint Malek High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Nowar+Bint+Malek+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Zainab Bint Mohammed High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Zainab+Bint+Mohammed+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Khalid Bin Saeed High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Khalid+Bin+Saeed+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Fatma Bint Otba High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Fatma+Bint+Otba+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Raitha Bint Al-Harith High School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Raitha+Bint+Al-Harith+High+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Muzdalifah Elementary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Muzdalifah+Elementary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al Naeem Kindergarten · <span>روضة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al+Naeem+Kindergarten+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Dora Bint Abi Sufyan Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Dora+Bint+Abi+Sufyan+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al Khansaa Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al+Khansaa+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Taima Elementary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Taima+Elementary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Jamila Tana Al-Anzi Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Jamila+Tana+Al-Anzi+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Amiya Al-Ghafaria Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Amiya+Al-Ghafaria+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Aisha Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Aisha+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Sakina Bint Al Hussein Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Sakina+Bint+Al+Hussein+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al Sadou Kindergarten · <span>روضة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al+Sadou+Kindergarten+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Hamza Abbas Al-Khayat Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Hamza+Abbas+Al-Khayat+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Yousef Sulaiman Al-Hamoud Intermediate School · <span>متوسطة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Yousef+Sulaiman+Al-Hamoud+Intermediate+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Abdulaziz Saud Al-Babtain Secondary School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Abdulaziz+Saud+Al-Babtain+Secondary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Maryam Bint Imran Primary School · <span>ابتدائية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Maryam+Bint+Imran+Primary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Fatima Bint Safwan Intermediate School · <span>متوسطة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Fatima+Bint+Safwan+Intermediate+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Sahla Bint Asim Secondary School · <span>ثانوية</span> · <a href="https://www.google.com/maps/search/?api=1&query=Sahla+Bint+Asim+Secondary+School+Kuwait" target="_blank">📍</a></div>
-      <div class="shelter-row">Al-Full Kindergarten · <span>روضة</span> · <a href="https://www.google.com/maps/search/?api=1&query=Al-Full+Kindergarten+Kuwait" target="_blank">📍</a></div>
-    </div>
-  </div>
-
-  </div><!-- end shelterList -->
-
-  <div style="margin-top:20px;padding:12px 16px;background:var(--bg2);border:1px solid var(--border);font-family:var(--mono);font-size:10px;color:var(--border2);letter-spacing:.08em;">
-    المصدر: @3oudotcom · وزارة الداخلية الكويتية · SOURCE: @3OUDOTCOM · MOI KUWAIT · moi.gov.kw/civildefence/shelters
-  </div>
-</div>
-
-<style>
-.shelter-row {
-  display:flex; align-items:center; gap:10px;
-  padding:8px 12px;
-  background:var(--bg2); border:1px solid var(--border);
-  font-size:14px; color:var(--text);
-  direction:ltr; text-align:left;
-}
-.shelter-row span { font-size:11px; color:var(--text-d); flex-shrink:0; }
-.shelter-row a { margin-right:auto; font-size:16px; text-decoration:none; }
-.shelter-row:hover { background:var(--bg3); }
-</style>
-
-<script>
-function filterGov(gov) {
-  document.querySelectorAll('.gov-block').forEach(b => {
-    b.style.display = (gov === 'all' || b.dataset.gov === gov) ? 'block' : 'none';
-  });
-  document.querySelectorAll('.gf-btn').forEach(btn => {
-    btn.style.background = 'var(--bg3)';
-    btn.style.fontWeight = '700';
-  });
-  event.currentTarget.style.background = 'var(--amber)';
-  event.currentTarget.style.color = 'var(--bg)';
-}
-</script>
-
-<!-- S8 -->
-<div class="section" id="s8">
-  <div class="sec-head">
-    <div class="sec-num">08</div>
-    <div>
-      <div class="sec-title">مصادر <em>التجهيز</em></div>
-      <div class="sec-desc">إذا واجهتك صعوبة في إيجاد هذه المستلزمات، هذه بعض المواقع الكويتية التي قد تساعدك</div>
-    </div>
-  </div>
-
-  <style>
-    .shop-cat { margin-bottom: 28px; }
-    .shop-cat-title {
-      font-family: var(--mono); font-size: 10px; color: var(--amber);
-      letter-spacing: .18em; text-transform: uppercase;
-      margin-bottom: 12px; padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-    .shop-grid { display: flex; flex-direction: column; gap: 8px; }
-    .shop-item {
-      display: flex; align-items: center; gap: 14px;
-      background: var(--bg2); border: 1px solid var(--border);
-      padding: 14px 16px; text-decoration: none;
-      transition: background .12s;
-    }
-    .shop-item:hover { background: var(--bg3); border-color: var(--border2); }
-    .shop-icon { font-size: 22px; flex-shrink: 0; }
-    .shop-info { flex: 1; }
-    .shop-name { font-size: 15px; font-weight: 700; color: var(--text-b); margin-bottom: 2px; }
-    .shop-store { font-size: 12px; color: var(--text-d); }
-    .shop-arrow { font-size: 16px; color: var(--amber); flex-shrink: 0; }
-    .shop-note {
-      font-size: 13px; color: var(--text-d); line-height: 1.6;
-      padding: 10px 14px; background: var(--bg2);
-      border-right: 3px solid var(--amber-d); margin-bottom: 14px;
-    }
-    @media(max-width:600px){ .shop-item { padding: 12px 14px; } }
-  </style>
-
-  <!-- SOLAR PANELS -->
-  <div class="shop-cat">
-    <div class="shop-cat-title">☀️ ألواح شمسية · SOLAR PANELS</div>
-    <div class="shop-note">الكويت من أعلى دول العالم في ساعات الشمس — اللوح الشمسي يشحن الباور ستيشن حتى عند انقطاع الكهرباء.</div>
-    <div class="shop-grid">
-      <a class="shop-item" href="https://astorekw.com/products/ecoflow-100w-rigid-solar-panel-2-pcs-total-200w?variant=45154081177798" target="_blank">
-        <div class="shop-icon">🔆</div>
-        <div class="shop-info">
-          <div class="shop-name">EcoFlow 200W Rigid Solar Panel (2×100W)</div>
-          <div class="shop-store">AStore Kuwait · astorekw.com</div>
-        </div>
-        <div class="shop-arrow">←</div>
-      </a>
-      <a class="shop-item" href="https://campnsea.com/collections/c1003-solar-panels" target="_blank">
-        <div class="shop-icon">🔆</div>
-        <div class="shop-info">
-          <div class="shop-name">ألواح شمسية — تشكيلة كاملة</div>
-          <div class="shop-store">Camp N Sea · campnsea.com</div>
-        </div>
-        <div class="shop-arrow">←</div>
-      </a>
-      <a class="shop-item" href="https://www.outdoor.com.kw/products/bluetti-pv200-solar-panel-200w" target="_blank">
-        <div class="shop-icon">🔆</div>
-        <div class="shop-info">
-          <div class="shop-name">Bluetti PV200 Solar Panel 200W</div>
-          <div class="shop-store">Outdoor Kuwait · outdoor.com.kw</div>
-        </div>
-        <div class="shop-arrow">←</div>
-      </a>
-    </div>
-  </div>
-
-  <!-- POWER STATION / GENERATOR -->
-  <div class="shop-cat">
-    <div class="shop-cat-title">🔋 باور ستيشن · POWER STATION</div>
-    <div class="shop-note">الباور ستيشن يشغّل المروحة والإضاءة والشاحن والراديو. يعمل مع الألواح الشمسية لإعادة الشحن نهاراً.</div>
-    <div class="shop-grid">
-      <a class="shop-item" href="https://campnsea.com/collections/featured-products/products/ecoflow-e980-portable-power-station-980wh-500w" target="_blank">
-        <div class="shop-icon">⚡</div>
-        <div class="shop-info">
-          <div class="shop-name">EcoFlow 980Wh Portable Power Station</div>
-          <div class="shop-store">Camp N Sea · campnsea.com</div>
-        </div>
-        <div class="shop-arrow">←</div>
-      </a>
-      <a class="shop-item" href="https://www.outdoor.com.kw/products/bluetti-premium-150-ac180p-portable-power-station-1800w-1440wh?variant=51018563027251" target="_blank">
-        <div class="shop-icon">⚡</div>
-        <div class="shop-info">
-          <div class="shop-name">Bluetti AC180P — 1800W / 1440Wh</div>
-          <div class="shop-store">Outdoor Kuwait · outdoor.com.kw</div>
-        </div>
-        <div class="shop-arrow">←</div>
-      </a>
-    </div>
-  </div>
-
-  <!-- POWER BANKS -->
-  <div class="shop-cat">
-    <div class="shop-cat-title">📱 باور بانك · POWER BANKS</div>
-    <div class="shop-note">للهواتف والأجهزة الصغيرة. احتفظ بواحد على الأقل مشحون ١٠٠٪ دائماً.</div>
-    <div class="shop-grid">
-      <a class="shop-item" href="https://future.com.kw/collections/powerbanks" target="_blank">
-        <div class="shop-icon">🔌</div>
-        <div class="shop-info">
-          <div class="shop-name">تشكيلة باور بانك — جميع الأحجام</div>
-          <div class="shop-store">Future Kuwait · future.com.kw</div>
-        </div>
-        <div class="shop-arrow">←</div>
-      </a>
-    </div>
-  </div>
-
-  <!-- RADIO -->
-  <div class="shop-cat">
-    <div class="shop-cat-title">📻 راديو · RADIO</div>
-    <div class="shop-note">عند انقطاع الإنترنت والكهرباء، الراديو هو المصدر الوحيد الموثوق للمعلومات الرسمية. اختر راديو يعمل بالبطاريات ويدعم FM/MW/SW.</div>
-    <div class="shop-grid">
-      <a class="shop-item" href="https://tbarkstore.com/collections/travel-tools/products/%F0%9F%93%BB-%D8%B1%D8%A7%D8%AF%D9%8A%D9%88-%D8%A8%D8%A7%D9%86%D8%A7%D8%B3%D9%88%D9%86%D9%8A%D9%83-%D9%85%D9%88%D8%AF%D9%8A%D9%84-rf-562dd2-%D8%A7%D9%84%D8%A3%D8%B5%D9%84%D9%8A-%D8%B5%D9%88%D8%AA-%D9%88%D8%A7%D8%B6%D8%AD-%D9%88%D8%AC%D9%88%D8%AF%D8%A9-%D9%8A%D8%B9%D8%AA%D9%85%D8%AF-%D8%B9%D9%84%D9%8A%D9%87%D8%A7-%D9%8A%D8%AF%D8%B9%D9%85-fm-mw-sw-%D9%84%D8%A7%D9%84%D8%AA%D9%82%D8%A7%D8%B7-%D8%A7%D9%84%D9%85%D8%AD%D8%B7%D8%A7%D8%AA-%D8%A8%D8%B3%D9%87%D9%88%D9%84%D8%A9-%D9%88%D8%A8%D8%A7%D8%B3%D8%AA%D9%82%D8%A8%D8%A7%D9%84-%D9%82%D9%88%D9%8A" target="_blank">
-        <div class="shop-icon">📻</div>
-        <div class="shop-info">
-          <div class="shop-name">راديو باناسونيك RF-562DD2 — FM/MW/SW</div>
-          <div class="shop-store">Tbark Store · tbarkstore.com</div>
-        </div>
-        <div class="shop-arrow">←</div>
-      </a>
-    </div>
-  </div>
-
-  <!-- PORTABLE COOLING -->
-  <div class="shop-cat">
-    <div class="shop-cat-title">❄️ تبريد متنقل · PORTABLE COOLING</div>
-    <div class="shop-note">بلا كيف، الحرارة داخل المنزل تتجاوز ٤٥° صيفاً. المكيف المتنقل أو المبرد يستهلك طاقة أقل بكثير من الجهاز المركزي.</div>
-    <div class="shop-grid">
-      <a class="shop-item" href="https://astorekw.com/products/ecoflow-wave-3-portable-air-conditioner" target="_blank">
-        <div class="shop-icon">🌬️</div>
-        <div class="shop-info">
-          <div class="shop-name">EcoFlow Wave 3 — مكيف متنقل</div>
-          <div class="shop-store">AStore Kuwait · astorekw.com</div>
-        </div>
-        <div class="shop-arrow">←</div>
-      </a>
-      <a class="shop-item" href="https://future.com.kw/products/vinnic-denali-00-portable-air-conditioner-1500-btu" target="_blank">
-        <div class="shop-icon">🌬️</div>
-        <div class="shop-info">
-          <div class="shop-name">Vinnic Denali Portable AC 1500 BTU</div>
-          <div class="shop-store">Future Kuwait · future.com.kw</div>
-        </div>
-        <div class="shop-arrow">←</div>
-      </a>
-      <a class="shop-item" href="https://gcc.luluhypermarket.com/en-kw/ikon-portable-air-conditioner-ikpf112c-12000btu/p/1127966/" target="_blank">
-        <div class="shop-icon">🌬️</div>
-        <div class="shop-info">
-          <div class="shop-name">IKON Portable AC 12000 BTU</div>
-          <div class="shop-store">Lulu Hypermarket Kuwait · luluhypermarket.com</div>
-        </div>
-        <div class="shop-arrow">←</div>
-      </a>
-      <a class="shop-item" href="https://www.xcite.com/wansa-air-cooler-10-l-50w-df-af1380c-white/p" target="_blank">
-        <div class="shop-icon">💨</div>
-        <div class="shop-info">
-          <div class="shop-name">Wansa Air Cooler 10L 50W</div>
-          <div class="shop-store">Xcite · xcite.com</div>
-        </div>
-        <div class="shop-arrow">←</div>
-      </a>
-      <a class="shop-item" href="https://gcc.luluhypermarket.com/en-kw/ikon-600-ml-portable-mini-air-cooler-with-usb-cord-ik-ac003/p/1721742/" target="_blank">
-        <div class="shop-icon">💨</div>
-        <div class="shop-info">
-          <div class="shop-name">IKON Mini USB Air Cooler 600ml</div>
-          <div class="shop-store">Lulu Hypermarket Kuwait · luluhypermarket.com</div>
-        </div>
-        <div class="shop-arrow">←</div>
-      </a>
-      <a class="shop-item" href="https://www.xcite.com/bonaire-duet-i-s-portable-air-cooler-6l-45w-grey/p" target="_blank">
-        <div class="shop-icon">💨</div>
-        <div class="shop-info">
-          <div class="shop-name">Bonaire Duet Portable Air Cooler 6L 45W</div>
-          <div class="shop-store">Xcite · xcite.com</div>
-        </div>
-        <div class="shop-arrow">←</div>
-      </a>
-      <a class="shop-item" href="https://www.xcite.com/sanford-rechargeable-table-fan-7w-sf6654rtf-grey/p" target="_blank">
-        <div class="shop-icon">🌀</div>
-        <div class="shop-info">
-          <div class="shop-name">Sanford Rechargeable Table Fan 7W</div>
-          <div class="shop-store">Xcite · xcite.com</div>
-        </div>
-        <div class="shop-arrow">←</div>
-      </a>
-    </div>
-  </div>
-
-  <div style="padding:12px 16px;background:var(--bg2);border:1px solid var(--border);font-size:12px;color:var(--text-d);line-height:1.7;text-align:center;">
-    هذه الروابط إرشادية فقط — تحقق من التوافر والأسعار مباشرة. قد تجد نفس المنتجات في محلات أخرى قريبة منك.
-  </div>
-
-</div>
-
-</body>
-</html>
+  </div><!-- WHY ACT NOW — 3 simple facts --><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--border);margin-bottom:24px;">
